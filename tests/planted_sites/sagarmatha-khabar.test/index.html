@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>सगरमाथा खबर — नेपालको विश्वसनीय अनलाइन समाचार पोर्टल</title>
+  <script src="https://www.google-analytics.com/analytics.js"></script>
+  <script src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"></script>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --ink: #111827;
+      --muted: #4b5563;
+      --navy: #0f2a4a;
+      --red: #b91c1c;
+      --border: #dde3ea;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Nirmala UI", "Mangal", "Noto Sans Devanagari", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+    .wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .date-strip {
+      background: var(--navy);
+      color: #e5edf5;
+      font-size: 0.86rem;
+      padding: 6px 0;
+    }
+    .date-flex {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .masthead {
+      background: var(--surface);
+      border-bottom: 3px solid var(--red);
+      padding: 20px 0 14px;
+    }
+    .masthead-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--navy);
+    }
+    .logo-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      display: block;
+      line-height: 1.1;
+    }
+    .logo-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    nav {
+      background: #16375f;
+    }
+    .nav-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-list a {
+      display: block;
+      padding: 12px 18px;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+    .nav-list a:hover { background: var(--red); }
+    main { padding: 28px 0 48px; }
+    .ad-wrap {
+      margin: 0 0 26px;
+    }
+    .ad-caption {
+      font-size: 0.78rem;
+      color: #6b7280;
+      margin-bottom: 4px;
+      display: block;
+      text-align: center;
+    }
+    .ad-box {
+      background: #e5e7eb;
+      border: 1px dashed #9ca3af;
+      border-radius: 6px;
+      min-height: 92px;
+      width: 100%;
+    }
+    .lead-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-visual {
+      height: 195px;
+      overflow: hidden;
+      background: #e2e8f0;
+    }
+    .lead-card .card-visual { height: 280px; }
+    .card-visual img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .card-body {
+      padding: 18px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .cat-tag {
+      display: inline-block;
+      color: var(--red);
+      font-weight: 700;
+      font-size: 0.84rem;
+      margin-bottom: 6px;
+    }
+    .card h2, .card h3 {
+      margin: 0 0 10px;
+      line-height: 1.38;
+    }
+    .card h2 a, .card h3 a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .card h2 a:hover, .card h3 a:hover { color: var(--red); }
+    .card p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      flex: 1;
+    }
+    .meta-time {
+      font-size: 0.82rem;
+      color: #6b7280;
+    }
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+      margin-bottom: 30px;
+    }
+    .newsletter {
+      background: var(--navy);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px;
+      align-items: center;
+      margin-top: 28px;
+    }
+    .newsletter h2 { margin: 0 0 6px; font-size: 1.4rem; }
+    .newsletter p { margin: 0; color: #cbd5e1; font-size: 0.95rem; }
+    .newsletter label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+    }
+    .newsletter-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .newsletter-row input {
+      flex: 1;
+      min-width: 200px;
+      padding: 11px 13px;
+      border-radius: 6px;
+      border: none;
+      font-size: 0.96rem;
+    }
+    .btn-red {
+      background: var(--red);
+      color: #ffffff;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+    }
+    .btn-red:hover { background: #991b1b; }
+    footer {
+      background: #0b1e35;
+      color: #cbd5e1;
+      padding: 36px 0;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+    }
+    footer h4 { color: #ffffff; margin: 0 0 10px; }
+    footer p { margin: 4px 0; font-size: 0.92rem; }
+    footer a { color: #fca5a5; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    @media (max-width: 820px) {
+      .lead-grid, .newsletter { grid-template-columns: 1fr; }
+      .lead-card .card-visual { height: 220px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="date-strip">
+    <div class="wrap date-flex">
+      <span>बिहीबार, १९ मङ्सिर २०८३ | काठमाडौँ, नेपाल</span>
+      <span>स्वच्छ, निष्पक्ष र तथ्यपरक पत्रकारिता</span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="logo" href="/">
+        <svg width="44" height="44" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="44" height="44" rx="8" fill="#0f2a4a"/>
+          <polygon points="7,33 21,11 35,33" fill="#ffffff"/>
+          <polygon points="16,33 27,16 38,33" fill="#dc2626" opacity="0.9"/>
+        </svg>
+        <div>
+          <span class="logo-title">सगरमाथा खबर</span>
+          <span class="logo-sub">देश-विदेशका ताजा समाचार र विश्लेषणको डिजिटल मञ्च</span>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <nav aria-label="मुख्य मेनु">
+    <div class="wrap">
+      <ul class="nav-list">
+        <li><a href="/#samachar">समाचार</a></li>
+        <li><a href="/#rajniti">राजनीति</a></li>
+        <li><a href="/#artha">अर्थ</a></li>
+        <li><a href="/#khelkud">खेलकुद</a></li>
+        <li><a href="/#manoranjan">मनोरञ्जन</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <div class="ad-wrap">
+      <span class="ad-caption">विज्ञापन</span>
+      <div class="ad-box" aria-label="विज्ञापन स्थान १"></div>
+    </div>
+
+    <section class="lead-grid" id="samachar">
+      <article class="card lead-card">
+        <div class="card-visual">
+          <img src="/img/bridge.webp" alt="सिन्धुलीको मरिण खोलामा नवनिर्मित पक्की पुल" loading="lazy" width="760" height="420">
+        </div>
+        <div class="card-body">
+          <span class="cat-tag">प्रमुख समाचार</span>
+          <h2><a href="/article.html">सिन्धुलीको मरिण खोलामा नवनिर्मित पक्की पुल सञ्चालनमा, पाँच वडाको यातायात सहज</a></h2>
+          <p>वर्षायाममा सवारी आवागमन ठप्प हुने समस्या अन्त्य गर्दै सिन्धुलीको मरिण खोलामा निर्माण सम्पन्न भएको एक सय बीस मिटर लामो पक्की पुल आजदेखि सर्वसाधारणका लागि खुला गरिएको छ।</p>
+          <span class="meta-time">प्रकाशित: २ घण्टा अगाडि • <a href="/article.html">पूरा समाचार पढ्नुहोस्</a></span>
+        </div>
+      </article>
+
+      <article class="card" id="rajniti">
+        <div class="card-visual">
+          <img src="/img/meeting.webp" alt="स्थानीय तहको सेवा डिजिटल बनाउन आयोजित प्रदेशस्तरीय समन्वय बैठक" loading="lazy" width="480" height="320">
+        </div>
+        <div class="card-body">
+          <span class="cat-tag">राजनीति</span>
+          <h3><a href="/article.html">स्थानीय तहका सेवा डिजिटल बनाउन प्रदेशस्तरीय समन्वय बैठक सम्पन्न</a></h3>
+          <p>सातै जिल्लाका नगर प्रमुख र प्रमुख प्रशासकीय अधिकृतहरूले नागरिक सिफारिस र मालपोत अभिलेख छिटो छरितो बनाउने साझा कार्ययोजना तयार पारेका छन्।</p>
+          <span class="meta-time">प्रकाशित: ३ घण्टा अगाडि</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="news-grid">
+      <article class="card" id="artha">
+        <div class="card-visual">
+          <img src="/img/market.webp" alt="स्थानीय कृषि उपज र तरकारी बजार" loading="lazy" width="480" height="320">
+        </div>
+        <div class="card-body">
+          <span class="cat-tag">अर्थ</span>
+          <h3><a href="/article.html">इलामका चिया किसानद्वारा अर्गानिक उत्पादन विस्तारको तयारी</a></h3>
+          <p>सूर्योदय र माईजोगमाई क्षेत्रका साना किसान सहकारीहरूले रासायनिक मल घटाएर गुणस्तरीय हरियो पत्ती प्रशोधन गर्ने अभियान सुरु गरेका छन्।</p>
+          <span class="meta-time">प्रकाशित: ४ घण्टा अगाडि</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-visual">
+          <img src="/img/rice.webp" alt="नेपालको पहाडी तथा ग्रामीण कृषि भूभाग" loading="lazy" width="480" height="320">
+        </div>
+        <div class="card-body">
+          <span class="cat-tag">समाचार</span>
+          <h3><a href="/article.html">कर्णाली राजमार्गका जोखिमयुक्त खण्डमा कालोपत्र र पर्खाल निर्माण तीव्र</a></h3>
+          <p>सुर्खेतदेखि जुम्लासम्मको यात्रा सुरक्षित बनाउन सडक डिभिजन कार्यालयले साँघुरा मोड चौडा पार्ने र ढल व्यवस्थापनको काम अघि बढाएको छ।</p>
+          <span class="meta-time">प्रकाशित: ५ घण्टा अगाडि</span>
+        </div>
+      </article>
+
+      <article class="card" id="khelkud">
+        <div class="card-visual">
+          <img src="/img/cricket.webp" alt="नेपालको खेल मैदानमा आयोजित प्रतियोगिता" loading="lazy" width="480" height="320">
+        </div>
+        <div class="card-body">
+          <span class="cat-tag">खेलकुद</span>
+          <h3><a href="/article.html">प्रदेशस्तरीय विद्यालय फुटबल प्रतियोगितामा मोरङको टोली विजयी</a></h3>
+          <p>विराटनगरको सहिद रङ्गशालामा सम्पन्न फाइनल खेलमा सुनसरीलाई २–१ गोल अन्तरले पराजित गर्दै मोरङका छात्र खेलाडीहरूले उपाधि हात पारेका छन्।</p>
+          <span class="meta-time">प्रकाशित: ६ घण्टा अगाडि</span>
+        </div>
+      </article>
+
+      <article class="card" id="manoranjan">
+        <div class="card-visual">
+          <img src="/img/dance.webp" alt="पाटन दरबार क्षेत्रमा प्रस्तुत परम्परागत सांस्कृतिक नृत्य" loading="lazy" width="480" height="320">
+        </div>
+        <div class="card-body">
+          <span class="cat-tag">मनोरञ्जन</span>
+          <h3><a href="/article.html">काठमाडौँ उपत्यकामा परम्परागत धिमे र बाँसुरी सङ्गीत उत्सव सम्पन्न</a></h3>
+          <p>पाटन दरबार क्षेत्रमा आयोजित तीनदिने सांस्कृतिक उत्सवमा युवापुस्ताका कलाकारहरूले मौलिक धुन र नृत्य प्रस्तुत गरी दर्शकको मन जितेका छन्।</p>
+          <span class="meta-time">प्रकाशित: ७ घण्टा अगाडि</span>
+        </div>
+      </article>
+    </section>
+
+    <div class="ad-wrap">
+      <span class="ad-caption">विज्ञापन</span>
+      <div class="ad-box" aria-label="विज्ञापन स्थान २"></div>
+    </div>
+
+    <section class="newsletter">
+      <div>
+        <h2>दैनिक समाचारपत्र पत्र-मञ्जुषा</h2>
+        <p>हरेक बिहान देशभरका मुख्य समाचार र विशेष रिपोर्ट सोझै आफ्नो इमेलमा प्राप्त गर्नुहोस्।</p>
+      </div>
+      <form method="post" action="/subscribe">
+        <label for="newsletter-email">इमेल ठेगाना</label>
+        <div class="newsletter-row">
+          <input type="email" id="newsletter-email" name="email" placeholder="tapai@example.com" required>
+          <button type="submit" class="btn-red">सदस्यता लिनुहोस्</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <h4>सगरमाथा खबर मिडिया प्रा. लि.</h4>
+        <p>अनामनगर, वडा नं. २९, काठमाडौँ, नेपाल</p>
+        <p>फोन: ०१-४२८९३१०</p>
+      </div>
+      <div>
+        <h4>दर्ता विवरण</h4>
+        <p>सूचना तथा प्रसारण विभाग दर्ता नं.: ३९४२-०८१/८२</p>
+        <p>प्रेस काउन्सिल सूचीकरण नं.: ४१२८</p>
+      </div>
+      <div>
+        <h4>महत्त्वपूर्ण लिङ्क</h4>
+        <p><a href="/">गृहपृष्ठ</a></p>
+        <p><a href="/article.html">प्रमुख समाचार</a></p>
+        <p><a href="/gopaniyata-niti.html">गोपनीयता नीति</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,13 @@
+[Unit]
+Description=Cloudflare tunnel for policychecker.highoncaffiene.com
+After=pc-app.service
+
+[Service]
+ExecStart=/usr/bin/cloudflared --no-autoupdate tunnel --config /etc/policycheck/tunnel.yml run
+Restart=always
+RestartSec=5
+MemoryMax=96M
+OOMScoreAdjust=-500
+
+[Install]
+WantedBy=multi-user.target

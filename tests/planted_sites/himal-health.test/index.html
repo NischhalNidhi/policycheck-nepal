@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Himal Health Clinic — Outpatient Care in Kathmandu</title>
+  <style>
+    :root {
+      --bg: #f4f9f8;
+      --surface: #ffffff;
+      --ink: #102a2e;
+      --muted: #4b6569;
+      --brand: #0f766e;
+      --brand-dark: #115e59;
+      --soft: #e6f6f4;
+      --border: #d5e6e4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      padding-bottom: 84px;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 16px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--brand-dark);
+      font-weight: 800;
+      font-size: 1.25rem;
+    }
+    nav { display: flex; gap: 22px; flex-wrap: wrap; }
+    nav a { text-decoration: none; color: var(--ink); font-weight: 600; font-size: 0.96rem; }
+    nav a:hover { color: var(--brand); }
+    .hero {
+      background: linear-gradient(135deg, #0d4a47 0%, #0f766e 65%, #14b8a6 100%);
+      color: #ffffff;
+      padding: 64px 20px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 3.8vw, 2.9rem);
+      line-height: 1.15;
+      margin: 0 0 14px;
+    }
+    .hero p {
+      color: #dcf7f3;
+      margin: 0 0 24px;
+      font-size: 1.05rem;
+      max-width: 540px;
+    }
+    .hero-photo {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 12px 28px rgba(8, 47, 46, 0.28);
+    }
+    .hero-photo img {
+      display: block;
+      width: 100%;
+      height: 270px;
+      object-fit: cover;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--brand);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--brand-dark); }
+    .btn-white {
+      background: #ffffff;
+      color: var(--brand-dark);
+    }
+    .btn-white:hover { background: #e6f6f4; }
+    section { padding: 54px 0; }
+    h2 { font-size: 1.8rem; margin: 0 0 8px; }
+    .sub { color: var(--muted); margin: 0 0 28px; }
+    .doc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 20px;
+    }
+    .doc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 12px rgba(16, 42, 46, 0.04);
+    }
+    .avatar {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--soft);
+      border: 3px solid var(--soft);
+      margin-bottom: 14px;
+    }
+    .avatar img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .spec {
+      color: var(--brand);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .doc-card h3 { margin: 5px 0 8px; font-size: 1.12rem; }
+    .doc-card p { margin: 0 0 16px; color: var(--muted); font-size: 0.92rem; flex: 1; }
+    .hours-band {
+      background: var(--soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      text-align: left;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: #0f766e;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    tr:last-child td { border-bottom: none; }
+    footer {
+      background: #0d2629;
+      color: #cde3e1;
+      padding: 38px 0;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+    footer h4 { color: #ffffff; margin: 0 0 10px; }
+    footer p { margin: 4px 0; font-size: 0.92rem; }
+    footer a { color: #5eead4; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .cookie-banner {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #102a2e;
+      color: #ffffff;
+      padding: 16px 20px;
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.25);
+      z-index: 100;
+    }
+    .cookie-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .cookie-inner p { margin: 0; font-size: 0.94rem; }
+    .cookie-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .cookie-btn-accept {
+      background: #14b8a6;
+      color: #082f2e;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cookie-btn-reject {
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid #94a3b8;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    @media (max-width: 780px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-photo img { height: 220px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="/">
+        <svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0f766e"/>
+          <rect x="13" y="7" width="6" height="18" rx="1.5" fill="#ffffff"/>
+          <rect x="7" y="13" width="18" height="6" rx="1.5" fill="#ffffff"/>
+        </svg>
+        <span>Himal Health Clinic</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="/#doctors">Doctors</a>
+        <a href="/book.html">Book appointment</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge">Maharajgunj, Kathmandu • Outpatient Specialists</span>
+        <h1>Compassionate family medicine without long queues.</h1>
+        <p>Schedule an outpatient consultation with our experienced physicians, pediatricians, dermatologists and orthopedic specialists in minutes.</p>
+        <a class="btn btn-white" href="/book.html">Book appointment</a>
+      </div>
+      <div class="hero-photo">
+        <img src="/img/hero.webp" alt="Bright reception area at Himal Health Clinic" loading="lazy" width="600" height="400">
+      </div>
+    </div>
+  </section>
+
+  <section id="doctors">
+    <div class="wrap">
+      <h2>Our Doctors</h2>
+      <p class="sub">NMC-registered specialists available for scheduled outpatient consultations.</p>
+
+      <div class="doc-grid">
+        <article class="doc-card">
+          <div class="avatar">
+            <img src="/img/doc-sarita.webp" alt="Dr. Sarita Gurung, Internal Medicine" loading="lazy" width="184" height="184">
+          </div>
+          <span class="spec">Internal Medicine</span>
+          <h3>Dr. Sarita Gurung</h3>
+          <p>MD Internal Medicine. Focuses on chronic hypertension, diabetes management, thyroid care and preventive adult checkups.</p>
+          <a class="btn" href="/book.html">Request visit</a>
+        </article>
+
+        <article class="doc-card">
+          <div class="avatar">
+            <img src="/img/doc-prakash.webp" alt="Dr. Prakash Adhikari, Pediatrics" loading="lazy" width="184" height="184">
+          </div>
+          <span class="spec">Pediatrics</span>
+          <h3>Dr. Prakash Adhikari</h3>
+          <p>MD Pediatrics. Child growth monitoring, routine immunisation schedules, respiratory infections and newborn consultations.</p>
+          <a class="btn" href="/book.html">Request visit</a>
+        </article>
+
+        <article class="doc-card">
+          <div class="avatar">
+            <img src="/img/doc-nirmala.webp" alt="Dr. Nirmala Shrestha, Dermatology" loading="lazy" width="184" height="184">
+          </div>
+          <span class="spec">Dermatology</span>
+          <h3>Dr. Nirmala Shrestha</h3>
+          <p>MD Dermatology. Clinical care for eczema, seasonal skin allergies, acne management and minor dermatological procedures.</p>
+          <a class="btn" href="/book.html">Request visit</a>
+        </article>
+
+        <article class="doc-card">
+          <div class="avatar">
+            <img src="/img/doc-binod.webp" alt="Dr. Binod Thapa, Orthopedics" loading="lazy" width="184" height="184">
+          </div>
+          <span class="spec">Orthopedics</span>
+          <h3>Dr. Binod Thapa</h3>
+          <p>MS Orthopedics. Joint pain assessment, trekking and sports injury rehabilitation, fracture follow-up and spine care.</p>
+          <a class="btn" href="/book.html">Request visit</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="hours-band">
+    <div class="wrap">
+      <h2>Opening Hours</h2>
+      <p class="sub">Walk-in laboratory sample collection opens at 7:00 AM on weekdays.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Day</th>
+            <th>Outpatient Clinics</th>
+            <th>Pathology Lab</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Sunday – Thursday</td>
+            <td>8:00 AM – 7:00 PM</td>
+            <td>7:00 AM – 6:30 PM</td>
+          </tr>
+          <tr>
+            <td>Friday</td>
+            <td>8:00 AM – 5:00 PM</td>
+            <td>7:00 AM – 4:30 PM</td>
+          </tr>
+          <tr>
+            <td>Saturday</td>
+            <td>9:00 AM – 2:00 PM (Morning OPD)</td>
+            <td>8:00 AM – 1:30 PM</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <h4>Himal Health Clinic Pvt. Ltd.</h4>
+        <p>Maharajgunj Chakrapath, Ward 4</p>
+        <p>Kathmandu 44600, Nepal</p>
+      </div>
+      <div>
+        <h4>Appointment Desk</h4>
+        <p>Phone: +977-1-4372615</p>
+        <p>Email: desk@himal-health.test</p>
+      </div>
+      <div>
+        <h4>Patient Documents</h4>
+        <p><a href="/book.html">Book appointment</a></p>
+        <p><a href="/privacy-policy.pdf">Privacy Policy (PDF)</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie choices">
+    <div class="cookie-inner">
+      <p>We use optional cookies to improve our booking pages.</p>
+      <div class="cookie-actions">
+        <button type="button" id="cookie-accept" class="cookie-btn-accept">Accept</button>
+        <button type="button" id="cookie-reject" class="cookie-btn-reject">Decline</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var banner = document.getElementById('cookie-banner');
+      var loaded = false;
+      function hasCookie(pair) {
+        return document.cookie.split(';').some(function (item) {
+          return item.trim() === pair;
+        });
+      }
+      function loadAfterConsent() {
+        if (loaded) return;
+        loaded = true;
+        var s = document.createElement('script');
+        s.src = 'https://static.hotjar.com/c/hotjar-standin.js';
+        document.head.appendChild(s);
+      }
+      if (hasCookie('accepted_analytics=1') || hasCookie('rejected=1')) {
+        if (banner) banner.style.display = 'none';
+        if (hasCookie('accepted_analytics=1')) {
+          loadAfterConsent();
+        }
+      }
+      var acceptBtn = document.getElementById('cookie-accept');
+      var rejectBtn = document.getElementById('cookie-reject');
+      if (acceptBtn) {
+        acceptBtn.addEventListener('click', function () {
+          document.cookie = 'accepted_analytics=1; path=/';
+          if (banner) banner.style.display = 'none';
+          loadAfterConsent();
+        });
+      }
+      if (rejectBtn) {
+        rejectBtn.addEventListener('click', function () {
+          document.cookie = 'rejected=1; path=/';
+          if (banner) banner.style.display = 'none';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

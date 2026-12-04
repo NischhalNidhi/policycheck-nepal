@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Evidence seal: {{ v.url }} — PolicyCheck Nepal{% endblock %}
+
+{% block content %}
+<div class="back-nav">
+  <a href="{{ v.report_url }}" class="text-link">&larr; Back to report</a>
+</div>
+
+{% if v.ok %}
+<section class="seal-banner seal-ok" aria-labelledby="seal-heading">
+  <span class="seal-icon" aria-hidden="true">&#10003;</span>
+  <div>
+    <p class="eyebrow eyebrow-ok">Evidence seal verification</p>
+    <h1 id="seal-heading">Evidence seal intact: nothing has changed since the scan was signed.</h1>
+  </div>
+</section>
+{% else %}
+<section class="seal-banner seal-bad" aria-labelledby="seal-heading">
+  <span class="seal-icon" aria-hidden="true">&#10007;</span>
+  <div>
+    <p class="eyebrow eyebrow-bad">Evidence seal verification</p>
+    <h1 id="seal-heading">Evidence seal broken: something changed after the scan was signed.</h1>
+  </div>
+</section>
+{% endif %}
+
+<section class="panel verify-meta-panel" aria-labelledby="seal-details-heading">
+  <h2 id="seal-details-heading">Seal details</h2>
+  <dl class="meta-dl">
+    <div class="meta-row">
+      <dt>Website</dt>
+      <dd class="mono url-wrap">{{ v.url }}</dd>
+    </div>
+    <div class="meta-row">
+      <dt>Scan ID</dt>
+      <dd class="mono url-wrap">{{ v.scan_id }}</dd>
+    </div>
+    <div class="meta-row">
+      <dt>Signed at</dt>
+      <dd>{{ v.signed_at_text }}</dd>
+    </div>
+    <div class="meta-row">
+      <dt>Root hash</dt>
+      <dd class="mono url-wrap">{{ v.root_hash }}</dd>
+    </div>
+    <div class="meta-row">
+      <dt>Signature</dt>
+      <dd>
+        {% if v.signature_ok %}
+        <span class="chip ok">Signature valid</span>
+        <span class="sig-note">Signed record matches the root hash.</span>
+        {% else %}
+        <span class="chip bad">Signature failed</span>
+        <span class="sig-note">The signature does not match the signed record.</span>
+        {% endif %}
+      </dd>
+    </div>
+  </dl>
+</section>
+
+<section class="panel verify-table-panel" aria-labelledby="files-heading">
+  <h2 id="files-heading">Checked evidence files</h2>
+  <div class="table-wrap">
+    <table class="verify-table">
+      <thead>
+        <tr>
+          <th scope="col">File</th>
+          <th scope="col">Match</th>
+          <th scope="col">Expected hash</th>
+          <th scope="col">Actual hash</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in v.rows %}
+        <tr class="{% if not row.ok %}row-changed{% endif %}">
+          <td class="mono file-cell">{{ row.name }}</td>
+          <td class="status-cell">
+            {% if row.ok %}
+            <span class="mark-ok" aria-label="Matches">&#10003;</span>
+            {% else %}
+            <span class="mark-bad" aria-label="Changed">&#10007;</span>
+            {% endif %}
+          </td>
+          <td><code class="hash-ellipsis mono" title="{{ row.expected }}">{{ row.expected }}</code></td>
+          <td><code class="hash-ellipsis mono" title="{{ row.actual }}">{{ row.actual }}</code></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="panel-actions">
+    <a href="{{ v.report_url }}" class="btn btn-secondary">Back to report</a>
+  </div>
+</section>
+{% endblock %}

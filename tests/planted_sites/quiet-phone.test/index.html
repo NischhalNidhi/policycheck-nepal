@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiet Phone Repairs</title>
+  <script src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"></script>
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --ink: #162032;
+      --muted: #516075;
+      --brand: #1d4ed8;
+      --brand-dark: #1e40af;
+      --border: #d8e1ec;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+    }
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 16px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--ink);
+    }
+    .header-note {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      color: #f8fafc;
+      padding: 52px 0;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      line-height: 1.15;
+      margin: 0 0 12px;
+    }
+    .hero p {
+      margin: 0 0 14px;
+      color: #dbeafe;
+      font-size: 1.05rem;
+    }
+    .hero .about-copy {
+      font-size: 0.96rem;
+      color: #bfdbfe;
+      margin-bottom: 0;
+    }
+    .hero-photo {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.36);
+    }
+    .hero-photo img {
+      display: block;
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+    }
+    main {
+      padding: 48px 0;
+    }
+    .content-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.15fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 4px 16px rgba(22, 32, 50, 0.05);
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+    }
+    .card-sub {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .service-list {
+      list-style: none;
+      padding: 0;
+      margin: 18px 0 0;
+    }
+    .service-list li {
+      padding: 10px 0;
+      border-top: 1px solid var(--border);
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+    .service-list strong {
+      color: var(--ink);
+      display: block;
+      margin-bottom: 2px;
+    }
+    form label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-top: 14px;
+      margin-bottom: 5px;
+    }
+    form label:first-of-type { margin-top: 0; }
+    form input {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #c3d0e0;
+      border-radius: 8px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      background: #ffffff;
+    }
+    form button {
+      margin-top: 18px;
+      width: 100%;
+      background: var(--brand);
+      color: #ffffff;
+      border: none;
+      padding: 13px 20px;
+      border-radius: 8px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    form button:hover { background: var(--brand-dark); }
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 32px 0;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    footer p { margin: 3px 0; font-size: 0.9rem; }
+    footer strong { color: #ffffff; }
+    footer a {
+      color: #93c5fd;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    footer a:hover { text-decoration: underline; }
+    @media (max-width: 760px) {
+      .hero-grid, .content-grid { grid-template-columns: 1fr; }
+      .hero-photo img { height: 220px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <div class="brand">
+        <svg width="28" height="28" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="28" height="28" rx="6" fill="#1d4ed8"/>
+          <rect x="9" y="5" width="10" height="18" rx="2" fill="none" stroke="#ffffff" stroke-width="2"/>
+          <circle cx="14" cy="20" r="1.2" fill="#ffffff"/>
+        </svg>
+        <span>Quiet Phone Repairs</span>
+      </div>
+      <span class="header-note">New Road, Kathmandu • Same-Day Bench Service</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Precision Mobile Workshop</span>
+        <h1>Quiet Phone Repairs</h1>
+        <p>Fast screen and battery service for all mobile models.</p>
+        <p class="about-copy">From shattered OLED panels and tired batteries to charging-port replacements, our technicians test every handset carefully before handing it back.</p>
+      </div>
+      <div class="hero-photo">
+        <img src="/img/hero.webp" alt="Clean phone repair workbench with precision tools" loading="lazy" width="600" height="400">
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div class="wrap content-grid">
+      <section class="card">
+        <h2>What we fix</h2>
+        <p class="card-sub">Transparent estimates before any work begins, with most everyday repairs finished within the hour.</p>
+        <ul class="service-list">
+          <li><strong>Display &amp; glass replacement</strong>Calibrated replacement screens for Android and iPhone handsets.</li>
+          <li><strong>Battery &amp; charging ports</strong>Fresh cells and clean USB-C or Lightning port replacements.</li>
+          <li><strong>90-day bench warranty</strong>Parts and labour covered on every completed workshop job.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Request a repair quote</h2>
+        <p class="card-sub">Leave your contact details and our technician will call you with part availability and pricing.</p>
+        <form action="/contact" method="post">
+          <label for="name">Name</label>
+          <input id="name" name="name">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email">
+          <label for="phone">Phone number</label>
+          <input id="phone" name="phone" type="tel">
+          <div><button type="submit">Send</button></div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>
+        <p><strong>Quiet Phone Repairs</strong></p>
+        <p>Pako New Road, Ward 22, Kathmandu 44600</p>
+        <p>Open Sun–Fri: 10:00 AM – 7:00 PM</p>
+      </div>
+      <div>
+        <p><a href="/privacy">Privacy</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

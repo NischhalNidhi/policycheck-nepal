@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}{% if refused %}{{ refused.title }} — PolicyCheck Nepal{% else %}Checking {{ scan.url }} — PolicyCheck Nepal{% endif %}{% endblock %}
+
+{% block head %}
+{% if refresh %}
+  <meta http-equiv="refresh" content="2">
+{% endif %}
+{% endblock %}
+
+{% block content %}
+{% if refused %}
+<section class="panel refusal-panel" aria-labelledby="refusal-heading">
+  <p class="eyebrow eyebrow-bad">Scan refused</p>
+  <h1 id="refusal-heading">{{ refused.title }}</h1>
+  <p class="refusal-url mono url-wrap">{{ scan.url }}</p>
+  <p class="refusal-text">{{ refused.text }}</p>
+  <div class="panel-actions">
+    <a href="/" class="btn btn-secondary">Check another site</a>
+  </div>
+</section>
+{% else %}
+<section class="panel status-panel" aria-labelledby="status-heading">
+  <p class="eyebrow">Scan in progress</p>
+  <h1 id="status-heading">Checking <span class="mono url-wrap">{{ scan.url }}</span></h1>
+  {% if scan.id %}
+  <p class="muted scan-meta">Scan ID: <span class="mono url-wrap">{{ scan.id }}</span></p>
+  {% endif %}
+
+  {% if error %}
+  <div class="alert alert-bad" role="alert">
+    <p class="alert-title">The check ran into a problem</p>
+    <p>{{ error }}</p>
+  </div>
+  {% endif %}
+
+  <ol class="step-list" aria-label="Scan progress">
+    {% for step in steps %}
+    <li class="step step-{{ step.state }}"{% if step.state == "now" %} aria-current="step"{% endif %}>
+      <span class="step-marker" aria-hidden="true"></span>
+      <span class="step-label">{{ step.label }}</span>
+      <span class="step-state-text">
+        {% if step.state == "done" %}Done{% elif step.state == "now" %}Running{% else %}Waiting{% endif %}
+      </span>
+    </li>
+    {% endfor %}
+  </ol>
+
+  {% if refresh %}
+  <p class="muted refresh-note">This page updates itself every 2 seconds.</p>
+  {% endif %}
+
+  {% if error or not refresh %}
+  <div class="panel-actions">
+    <a href="/" class="btn btn-secondary">Check another site</a>
+  </div>
+  {% endif %}
+</section>
+{% endif %}
+{% endblock %}

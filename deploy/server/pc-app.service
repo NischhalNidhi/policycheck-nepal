@@ -1,0 +1,25 @@
+[Unit]
+Description=PolicyCheck web app and scan worker
+After=pc-guard.service
+Requires=pc-guard.service
+
+[Service]
+User=pc
+WorkingDirectory=/opt/policycheck/app
+Environment=ALLOW_REAL_SITES=true
+Environment=PC_MODE=live
+Environment=PC_EXTRA_BLOCKED=189.72.191.38,2a02:4780:63:8f33::/48
+Environment=PC_DEMO_DOMAIN=highoncaffiene.com
+Environment=PC_DATA_DIR=/var/lib/policycheck
+Environment=PC_SCAN_TEMP=/var/tmp/pc-scan
+Environment=PC_SCAN_LOCATION=a small server in Mumbai
+Environment=PLAYWRIGHT_BROWSERS_PATH=/opt/policycheck/browsers
+Environment=PYTHONIOENCODING=utf-8
+ExecStart=/opt/policycheck/venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --proxy-headers --forwarded-allow-ips 127.0.0.1
+Restart=always
+RestartSec=3
+MemoryHigh=600M
+MemoryMax=700M
+
+[Install]
+WantedBy=multi-user.target

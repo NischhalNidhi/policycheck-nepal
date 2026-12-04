@@ -1,0 +1,26 @@
+# Legal notes shown beside findings as reference for a human reviewer, never as a verdict.
+# IMPORTANT: section numbers are deliberately left empty. The Blueprint's numbers came from secondary
+# summaries. Fill `section` and `text_ne` only after reading the Nepali gazette text of the Act yourself,
+# then set verified: true.
+act: "The Privacy Act, 2075 (2018)"
+notes:
+  notice:
+    topic: "provisions on telling people how their personal information is collected and used"
+    section: null
+    verified: false
+    text_ne: null
+  personal_data:
+    topic: "provisions on collecting personal information, which includes a person's telephone number, address and email"
+    section: null
+    verified: false
+    text_ne: null
+  consent:
+    topic: "provisions on consent before personal information is collected"
+    section: null
+    verified: false
+    text_ne: null
+  disclosure:
+    topic: "provisions on giving personal information to others"
+    section: null
+    verified: false
+    text_ne: null

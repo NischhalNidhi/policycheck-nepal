@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>सस्तो बजार</title>
+  <script src="https://connect.facebook.net/en_US/fbevents.js"></script>
+  <style>
+    :root {
+      --bg: #f8faf6;
+      --surface: #ffffff;
+      --ink: #1a241c;
+      --muted: #516154;
+      --brand: #157347;
+      --brand-dark: #0f5132;
+      --accent: #e08e1b;
+      --border: #dae5dc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Nirmala UI", "Mangal", "Noto Sans Devanagari", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.7;
+      padding-bottom: 84px;
+    }
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 15px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: var(--brand-dark);
+    }
+    .header-note {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .hero {
+      background: linear-gradient(135deg, #0d3d26 0%, #157347 62%, #d97706 100%);
+      color: #ffffff;
+      padding: 52px 0;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      line-height: 1.2;
+      margin: 0 0 12px;
+    }
+    .hero p {
+      margin: 0 0 12px;
+      color: #ecfdf5;
+      font-size: 1.06rem;
+    }
+    .hero .about-copy {
+      font-size: 0.96rem;
+      color: #d1fae5;
+      margin-bottom: 0;
+    }
+    .hero-photo {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 14px 30px rgba(10, 35, 22, 0.34);
+    }
+    .hero-photo img {
+      display: block;
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+    }
+    main {
+      padding: 46px 0;
+    }
+    .content-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.15fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 4px 16px rgba(26, 36, 28, 0.05);
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.4rem;
+    }
+    .card-sub {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .market-list {
+      list-style: none;
+      padding: 0;
+      margin: 18px 0 0;
+    }
+    .market-list li {
+      padding: 10px 0;
+      border-top: 1px solid var(--border);
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .market-list strong {
+      color: var(--ink);
+      display: block;
+      margin-bottom: 2px;
+    }
+    form label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-top: 14px;
+      margin-bottom: 5px;
+    }
+    form label:first-of-type { margin-top: 0; }
+    form input {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #c2d4c7;
+      border-radius: 8px;
+      font-size: 0.98rem;
+      font-family: inherit;
+      background: #ffffff;
+    }
+    form button {
+      margin-top: 18px;
+      width: 100%;
+      background: var(--brand);
+      color: #ffffff;
+      border: none;
+      padding: 13px 20px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    form button:hover { background: var(--brand-dark); }
+    footer {
+      background: #132219;
+      color: #d1dfd5;
+      padding: 32px 0;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    footer p { margin: 3px 0; font-size: 0.92rem; }
+    footer strong { color: #ffffff; }
+    .cookie-banner {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #18231c;
+      color: #ffffff;
+      padding: 14px 20px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.25);
+      z-index: 100;
+      font-size: 0.94rem;
+    }
+    .cookie-banner button {
+      margin-top: 0;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      background: var(--accent);
+      color: #18231c;
+      border: none;
+    }
+    .cookie-banner button:last-of-type {
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid #96ab9d;
+    }
+    @media (max-width: 760px) {
+      .hero-grid, .content-grid { grid-template-columns: 1fr; }
+      .hero-photo img { height: 220px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <div class="brand">
+        <svg width="28" height="28" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="28" height="28" rx="6" fill="#157347"/>
+          <path d="M7 12 H21 L19.5 21 H8.5 Z" fill="#ffffff"/>
+          <path d="M10.5 12 C10.5 8.5, 17.5 8.5, 17.5 12" fill="none" stroke="#fde68a" stroke-width="2"/>
+        </svg>
+        <span>सस्तो बजार</span>
+      </div>
+      <span class="header-note">कालीमाटी, काठमाडौँ • दैनिक सुपथ मूल्य</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">ताजा तरकारी, खाद्यान्न र घरायसी सामान</span>
+        <h1>सस्तो बजार</h1>
+        <p>दैनिक उपभोग्य सामानहरूको अनलाइन पसल।</p>
+        <p class="about-copy">चामल, दाल, खाने तेल, ताजा तरकारी र भान्साका दैनिक आवश्यक सामानहरू बजारकै सुपथ मूल्यमा छिटो र भरपर्दो सेवाका साथ घरमै मगाउनुहोस्।</p>
+      </div>
+      <div class="hero-photo">
+        <img src="/img/hero.webp" alt="ताजा उपभोग्य सामानले भरिएको सस्तो बजारको व्यस्त पसल" loading="lazy" width="600" height="400">
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div class="wrap content-grid">
+      <section class="card">
+        <h2>किन सस्तो बजार?</h2>
+        <p class="card-sub">बिहानै बजारबाट ताजा सामान छानेर सोही दिन तपाईंको भान्सासम्म पुर्‍याउने हाम्रो नियमित सेवा।</p>
+        <ul class="market-list">
+          <li><strong>सुपथ दैनिक दर</strong>थोक बजारकै नजिकको मूल्यमा गुणस्तरीय खाद्यान्न र तरकारी।</li>
+          <li><strong>छिटो फोन पुष्टि</strong>अर्डर पठाएपछि केही मिनेटमै सामानको सूची र मूल्य फोनबाट जानकारी दिइन्छ।</li>
+          <li><strong>घरदैलो डेलिभरी</strong>रिङरोड भित्र र आसपासका क्षेत्रमा समयमै सुरक्षित डेलिभरी।</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>अर्डर टिपाउनुहोस्</h2>
+        <p class="card-sub">आफ्नो नाम र फोन नम्बर पठाउनुहोस्, हाम्रो टोलीले तपाईंलाई तुरुन्तै सम्पर्क गर्नेछ।</p>
+        <form action="/order" method="post">
+          <label for="naam">नाम</label>
+          <input id="naam" name="naam">
+          <label for="phone">फोन नम्बर</label>
+          <input id="phone" name="phone" type="tel">
+          <div><button type="submit">पठाउनुहोस्</button></div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>
+        <p><strong>सस्तो बजार</strong></p>
+        <p>कालीमाटी चोक, वडा नं. १३, काठमाडौँ, नेपाल</p>
+      </div>
+      <div>
+        <p>खुल्ने समय: बिहान ७:०० – बेलुका ८:००</p>
+        <p>© २०८३ सस्तो बजार</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="cookie-banner" class="cookie-banner">
+    <span>हामी कुकी प्रयोग गर्छौं।</span>
+    <button type="button">स्वीकार</button>
+    <button type="button">अस्वीकार</button>
+  </div>
+</body>
+</html>

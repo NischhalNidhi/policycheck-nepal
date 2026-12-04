@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pokhara Peak Treks — Guided Annapurna &amp; Mardi Himal Treks</title>
+  <style>
+    :root {
+      --bg: #f6f8f7;
+      --surface: #ffffff;
+      --ink: #13221c;
+      --muted: #4b5d56;
+      --pine: #166534;
+      --pine-dark: #14532d;
+      --gold: #d97706;
+      --border: #d9e4de;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      padding-bottom: 88px;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 16px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--pine-dark);
+      font-weight: 800;
+      font-size: 1.25rem;
+    }
+    nav { display: flex; gap: 22px; flex-wrap: wrap; }
+    nav a { text-decoration: none; color: var(--ink); font-weight: 600; font-size: 0.96rem; }
+    nav a:hover { color: var(--pine); }
+    .hero {
+      background: linear-gradient(145deg, #0f172a 0%, #14532d 62%, #1e40af 100%);
+      color: #f8fafc;
+      padding: 68px 20px 56px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.14;
+      margin: 0 0 14px;
+    }
+    .hero p {
+      color: #dbeafe;
+      margin: 0 0 24px;
+      font-size: 1.05rem;
+      max-width: 540px;
+    }
+    .hero-photo {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+    }
+    .hero-photo img {
+      display: block;
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--pine);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--pine-dark); }
+    .btn-gold {
+      background: var(--gold);
+      color: #13221c;
+    }
+    .btn-gold:hover { background: #f59e0b; }
+    section { padding: 56px 0; }
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.9rem;
+      margin: 0 0 8px;
+    }
+    .sub { color: var(--muted); margin: 0 0 28px; }
+    .trek-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 22px;
+    }
+    .trek-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 14px rgba(19, 34, 28, 0.05);
+    }
+    .trek-banner {
+      position: relative;
+      height: 185px;
+      overflow: hidden;
+      background: #14532d;
+    }
+    .trek-banner img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .trek-badges {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 28px 14px 12px;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.84), rgba(15, 23, 42, 0));
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .trek-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .trek-body h3 { margin: 0 0 8px; font-size: 1.15rem; }
+    .trek-body p { margin: 0 0 18px; color: var(--muted); font-size: 0.93rem; flex: 1; }
+    .trek-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .usd { font-weight: 800; font-size: 1.1rem; color: var(--pine-dark); }
+    .why-band {
+      background: #eaf3ee;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .why-grid, .review-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+    .why-card, .review-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px;
+    }
+    .why-card h3 { margin: 0 0 8px; font-size: 1.06rem; color: var(--pine-dark); }
+    .why-card p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+    .review-card blockquote {
+      margin: 0 0 12px;
+      color: var(--ink);
+      font-style: italic;
+      font-size: 0.95rem;
+    }
+    .reviewer {
+      font-weight: 700;
+      color: var(--pine);
+      font-size: 0.9rem;
+    }
+    footer {
+      background: #0f1f19;
+      color: #cfe0d8;
+      padding: 40px 0;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+    footer h4 { color: #ffffff; margin: 0 0 10px; }
+    footer p { margin: 4px 0; font-size: 0.92rem; }
+    footer a { color: #86efac; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .cookie-banner {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 16px 20px;
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.28);
+      z-index: 100;
+    }
+    .cookie-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .cookie-inner p { margin: 0; font-size: 0.94rem; }
+    .cookie-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .cookie-btn-accept {
+      background: #22c55e;
+      color: #052e16;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cookie-btn-reject {
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid #94a3b8;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    @media (max-width: 780px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-photo img { height: 220px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="/">
+        <svg width="34" height="34" viewBox="0 0 34 34" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="34" height="34" rx="8" fill="#166534"/>
+          <polygon points="5,26 15,9 25,26" fill="#ffffff"/>
+          <polygon points="15,26 23,13 30,26" fill="#fbbf24"/>
+        </svg>
+        <span>Pokhara Peak Treks</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="/#treks">Treks</a>
+        <a href="/book.html">Book</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Licensed Lakeside Pokhara Trekking Agency</span>
+        <h1>Walk the trails of Annapurna, Mardi Himal and Poon Hill.</h1>
+        <p>Small-group teahouse treks led by certified Pokhara guides. We handle all ACAP permits, TIMS cards and mountain lodges so you can focus on the peaks.</p>
+        <a class="btn btn-gold" href="/book.html">Book your trek</a>
+      </div>
+      <div class="hero-photo">
+        <img src="/img/hero.webp" alt="Annapurna sunrise view framed by Himalayan prayer flags" loading="lazy" width="600" height="400">
+      </div>
+    </div>
+  </section>
+
+  <section id="treks">
+    <div class="wrap">
+      <h2>Signature Annapurna Region Treks</h2>
+      <p class="sub">Departures every week from Lakeside, Pokhara during spring and autumn seasons.</p>
+
+      <div class="trek-grid">
+        <article class="trek-card">
+          <div class="trek-banner">
+            <img src="/img/abc.webp" alt="Snowy amphitheatre at Annapurna Base Camp" loading="lazy" width="480" height="320">
+            <div class="trek-badges">
+              <span>10 Days</span>
+              <span>Max 4,130m</span>
+            </div>
+          </div>
+          <div class="trek-body">
+            <h3>Annapurna Base Camp Trek</h3>
+            <p>Ascend through Gurung villages, rhododendron forests and the dramatic glacial amphitheatre beneath Annapurna I.</p>
+            <div class="trek-foot">
+              <span class="usd">USD 890</span>
+              <a class="btn" href="/book.html">Book</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="trek-card">
+          <div class="trek-banner">
+            <img src="/img/mardi.webp" alt="High alpine ridge on the Mardi Himal trail" loading="lazy" width="480" height="320">
+            <div class="trek-badges">
+              <span>6 Days</span>
+              <span>Max 4,500m</span>
+            </div>
+          </div>
+          <div class="trek-body">
+            <h3>Mardi Himal Ridge Trek</h3>
+            <p>Quiet forest paths opening onto a sweeping alpine ridge directly facing the sacred fishtail peak of Machhapuchhre.</p>
+            <div class="trek-foot">
+              <span class="usd">USD 560</span>
+              <a class="btn" href="/book.html">Book</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="trek-card">
+          <div class="trek-banner">
+            <img src="/img/ghorepani.webp" alt="Blooming rhododendron forest along the Ghorepani Poon Hill route" loading="lazy" width="480" height="320">
+            <div class="trek-badges">
+              <span>5 Days</span>
+              <span>Max 3,210m</span>
+            </div>
+          </div>
+          <div class="trek-body">
+            <h3>Ghorepani Poon Hill Trek</h3>
+            <p>Ideal first Himalayan trek featuring stone staircases, cozy mountain teahouses and golden sunrise views over Dhaulagiri.</p>
+            <div class="trek-foot">
+              <span class="usd">USD 440</span>
+              <a class="btn" href="/book.html">Book</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="trek-card">
+          <div class="trek-banner">
+            <img src="/img/khopra.webp" alt="Yaks grazing along the Khopra Danda mountain pasture" loading="lazy" width="480" height="320">
+            <div class="trek-badges">
+              <span>8 Days</span>
+              <span>Max 3,660m</span>
+            </div>
+          </div>
+          <div class="trek-body">
+            <h3>Khopra Danda Panorama Trek</h3>
+            <p>Off-the-beaten-path community lodges with sweeping yak pastures and an optional day hike to sacred Khayer Lake.</p>
+            <div class="trek-foot">
+              <span class="usd">USD 720</span>
+              <a class="btn" href="/book.html">Book</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="why-band">
+    <div class="wrap">
+      <h2>Why trek with us</h2>
+      <p class="sub">Locally owned in Pokhara since 2016 with transparent pricing and responsible trail practices.</p>
+      <div class="why-grid">
+        <div class="why-card">
+          <h3>Government-licensed guides</h3>
+          <p>Every guide is trained in high-altitude first aid, fluent in English and raised in the Annapurna foothills.</p>
+        </div>
+        <div class="why-card">
+          <h3>Permits arranged in advance</h3>
+          <p>We prepare your ACAP conservation permit and TIMS card before your trek begins so you skip office queues.</p>
+        </div>
+        <div class="why-card">
+          <h3>Fair porter welfare</h3>
+          <p>Strict 15 kg load limits, warm mountain gear, full insurance and fair daily wages for every porter on our team.</p>
+        </div>
+        <div class="why-card">
+          <h3>Small departures</h3>
+          <p>Groups never exceed eight trekkers, ensuring unhurried pacing and genuine conversations with local lodge hosts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Trekker Testimonials</h2>
+      <p class="sub">Notes from recent guests who walked the trails with our Lakeside team.</p>
+      <div class="review-grid">
+        <article class="review-card">
+          <blockquote>"Our guide Pemba kept a steady pace up to Mardi Himal High Camp and had all our permits ready when we landed in Pokhara. Unforgettable sunrise."</blockquote>
+          <div class="reviewer">— Hannah, Mardi Himal Trek</div>
+        </article>
+        <article class="review-card">
+          <blockquote>"Clear deposit process, clean teahouses and honest advice on gear rental. Poon Hill with Pokhara Peak Treks was the highlight of our autumn trip."</blockquote>
+          <div class="reviewer">— Mateo, Ghorepani Poon Hill Trek</div>
+        </article>
+        <article class="review-card">
+          <blockquote>"Small group size made all the difference on the Annapurna Base Camp trail. Everyone in the Lakeside office was warm and organised."</blockquote>
+          <div class="reviewer">— Kenji, Annapurna Base Camp Trek</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <h4>Pokhara Peak Treks Pvt. Ltd.</h4>
+        <p>Street 14, Lakeside, Ward 6</p>
+        <p>Pokhara 33700, Nepal</p>
+        <p>License: NTB-4821 • PAN: 607128495</p>
+      </div>
+      <div>
+        <h4>Lakeside Office</h4>
+        <p>Phone: +977-61-462819</p>
+        <p>Email: hello@pokhara-treks.test</p>
+      </div>
+      <div>
+        <h4>Useful Links</h4>
+        <p><a href="/#treks">Explore Treks</a></p>
+        <p><a href="/book.html">Book a Trek</a></p>
+        <p><a href="/privacy.html">Privacy notice</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie choices">
+    <div class="cookie-inner">
+      <p>We would like to use analytics cookies to improve our site. Nothing is set unless you agree.</p>
+      <div class="cookie-actions">
+        <button type="button" id="cookie-accept" class="cookie-btn-accept">Accept</button>
+        <button type="button" id="cookie-reject" class="cookie-btn-reject">Reject</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var banner = document.getElementById('cookie-banner');
+      var loaded = false;
+      function hasCookie(pair) {
+        return document.cookie.split(';').some(function (item) {
+          return item.trim() === pair;
+        });
+      }
+      function loadAfterConsent() {
+        if (loaded) return;
+        loaded = true;
+        var s = document.createElement('script');
+        s.src = 'https://www.google-analytics.com/analytics.js';
+        document.head.appendChild(s);
+      }
+      if (hasCookie('accepted_analytics=1') || hasCookie('rejected=1')) {
+        if (banner) banner.style.display = 'none';
+        if (hasCookie('accepted_analytics=1')) {
+          loadAfterConsent();
+        }
+      }
+      var acceptBtn = document.getElementById('cookie-accept');
+      var rejectBtn = document.getElementById('cookie-reject');
+      if (acceptBtn) {
+        acceptBtn.addEventListener('click', function () {
+          document.cookie = 'accepted_analytics=1; path=/';
+          if (banner) banner.style.display = 'none';
+          loadAfterConsent();
+        });
+      }
+      if (rejectBtn) {
+        rejectBtn.addEventListener('click', function () {
+          document.cookie = 'rejected=1; path=/';
+          if (banner) banner.style.display = 'none';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

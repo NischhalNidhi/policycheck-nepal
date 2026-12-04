@@ -1,0 +1,23 @@
+# Nepal services that public tracker lists miss. Starter list: domains to be checked by the student
+# and grown to 30+ entries (payment, analytics, advertising) before evaluation.
+entities:
+  - entity: Khalti
+    category: payment
+    domains: [khalti.com]
+    names: [Khalti, खल्ती]
+  - entity: eSewa
+    category: payment
+    domains: [esewa.com.np]
+    names: [eSewa, इसेवा]
+  - entity: ConnectIPS
+    category: payment
+    domains: [connectips.com]
+    names: [ConnectIPS, connectIPS]
+  - entity: Fonepay
+    category: payment
+    domains: [fonepay.com]
+    names: [Fonepay, फोनपे]
+  - entity: IME Pay
+    category: payment
+    domains: [imepay.com.np]
+    names: [IME Pay]

@@ -1,0 +1,50 @@
+# Hand-written starter list of well-known tracker and infrastructure domains.
+# Larger lists (Tracker Radar, Disconnect) are downloaded at run time in a later version, never shipped here.
+trackers:
+  - entity: Google Analytics
+    category: analytics
+    domains: [google-analytics.com, googletagmanager.com, analytics.google.com]
+    names: [Google Analytics, Google Tag Manager, गुगल एनालिटिक्स]
+  - entity: Google advertising (DoubleClick)
+    category: advertising
+    domains: [doubleclick.net, googlesyndication.com, googleadservices.com, adservice.google.com]
+    names: [DoubleClick, Google Ads, AdSense, Google advertising]
+  - entity: Meta (Facebook) Pixel
+    category: social
+    domains: [facebook.net, facebook.com, fbcdn.net]
+    names: [Facebook, Meta, फेसबुक]
+  - entity: Microsoft Clarity
+    category: analytics
+    domains: [clarity.ms]
+    names: [Microsoft Clarity]
+  - entity: Hotjar
+    category: analytics
+    domains: [hotjar.com, hotjar.io]
+    names: [Hotjar]
+  - entity: TikTok Pixel
+    category: advertising
+    domains: [analytics.tiktok.com, tiktok.com]
+    names: [TikTok]
+  - entity: X (Twitter) advertising
+    category: advertising
+    domains: [ads-twitter.com, analytics.twitter.com]
+    names: [Twitter, X advertising]
+  - entity: LinkedIn Insight
+    category: advertising
+    domains: [ads.linkedin.com, licdn.com]
+    names: [LinkedIn]
+infrastructure:
+  # Content delivery, fonts and hosting. Reported separately from analytics and advertising.
+  - fonts.googleapis.com
+  - fonts.gstatic.com
+  - gstatic.com
+  - ajax.googleapis.com
+  - cdnjs.cloudflare.com
+  - cloudflare.com
+  - jsdelivr.net
+  - unpkg.com
+  - bootstrapcdn.com
+  - jquery.com
+  - cloudfront.net
+  - akamaihd.net
+  - fontawesome.com

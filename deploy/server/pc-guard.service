@@ -1,0 +1,17 @@
+[Unit]
+Description=PolicyCheck guard proxy (the scanner's only way out)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=pcguard
+Environment=PC_EXTRA_BLOCKED=189.72.191.38,2a02:4780:63:8f33::/48
+WorkingDirectory=/opt/policycheck/app
+ExecStart=/opt/policycheck/venv/bin/python -m guard_proxy.proxy --port 8899 --log /var/log/pc-guard/guard.log
+Restart=always
+RestartSec=3
+MemoryMax=96M
+OOMScoreAdjust=-500
+
+[Install]
+WantedBy=multi-user.target

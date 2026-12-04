@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book Your Trek — Pokhara Peak Treks</title>
+  <script src="https://khalti.com/static/khalti-checkout.js"></script>
+  <style>
+    :root {
+      --bg: #f6f8f7;
+      --surface: #ffffff;
+      --ink: #13221c;
+      --muted: #4b5d56;
+      --pine: #166534;
+      --pine-dark: #14532d;
+      --border: #d9e4de;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      padding-bottom: 88px;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 16px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--pine-dark);
+      font-weight: 800;
+      font-size: 1.25rem;
+    }
+    nav { display: flex; gap: 22px; flex-wrap: wrap; }
+    nav a { text-decoration: none; color: var(--ink); font-weight: 600; font-size: 0.96rem; }
+    nav a:hover { color: var(--pine); }
+    .trek-hero-banner {
+      width: 100%;
+      height: 180px;
+      overflow: hidden;
+      background: #0f172a;
+      border-bottom: 1px solid var(--border);
+    }
+    .trek-hero-banner img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    main { padding: 44px 20px; }
+    .layout {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: 0 4px 16px rgba(19, 34, 28, 0.05);
+    }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      margin: 0 0 8px;
+      font-size: 1.9rem;
+    }
+    .sub { color: var(--muted); margin: 0 0 22px; }
+    .field { margin-bottom: 16px; }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.94rem;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #bdcfc5;
+      border-radius: 8px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      background: #ffffff;
+    }
+    .helper {
+      display: block;
+      margin-top: 5px;
+      font-size: 0.85rem;
+      color: var(--pine);
+      font-weight: 500;
+    }
+    .btn {
+      width: 100%;
+      background: #5c2d91;
+      color: #ffffff;
+      border: none;
+      padding: 14px 20px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    .btn:hover { background: #472172; }
+    .aside h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      margin: 0 0 12px;
+      font-size: 1.35rem;
+      color: var(--pine-dark);
+    }
+    .aside ul { padding-left: 18px; margin: 0 0 18px; color: var(--muted); }
+    .aside li { margin-bottom: 9px; font-size: 0.93rem; }
+    .deposit-box {
+      background: #eaf3ee;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      font-size: 0.92rem;
+    }
+    footer {
+      background: #0f1f19;
+      color: #cfe0d8;
+      padding: 40px 0;
+      margin-top: 24px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+    footer h4 { color: #ffffff; margin: 0 0 10px; }
+    footer p { margin: 4px 0; font-size: 0.92rem; }
+    footer a { color: #86efac; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .cookie-banner {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 16px 20px;
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.28);
+      z-index: 100;
+    }
+    .cookie-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .cookie-inner p { margin: 0; font-size: 0.94rem; }
+    .cookie-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .cookie-btn-accept {
+      background: #22c55e;
+      color: #052e16;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cookie-btn-reject {
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid #94a3b8;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    @media (max-width: 780px) {
+      .layout { grid-template-columns: 1fr; }
+      .trek-hero-banner { height: 130px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="/">
+        <svg width="34" height="34" viewBox="0 0 34 34" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="34" height="34" rx="8" fill="#166534"/>
+          <polygon points="5,26 15,9 25,26" fill="#ffffff"/>
+          <polygon points="15,26 23,13 30,26" fill="#fbbf24"/>
+        </svg>
+        <span>Pokhara Peak Treks</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="/#treks">Treks</a>
+        <a href="/book.html">Book</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="trek-hero-banner">
+    <img src="/img/hero.webp" alt="Annapurna sunrise with prayer flags" loading="lazy" width="1200" height="240">
+  </div>
+
+  <main>
+    <div class="layout">
+      <section class="panel">
+        <h1>Book your trek</h1>
+        <p class="sub">Reserve your departure with a 20% deposit paid securely through Khalti.</p>
+        <form method="post" action="/book">
+          <div class="field">
+            <label for="trek-name">Full name</label>
+            <input type="text" id="trek-name" name="name" placeholder="As shown on your passport" required>
+          </div>
+          <div class="field">
+            <label for="trek-email">Email</label>
+            <input type="email" id="trek-email" name="email" placeholder="trekker@example.com" required>
+          </div>
+          <div class="field">
+            <label for="trek-phone">WhatsApp / mobile number</label>
+            <input type="tel" id="trek-phone" name="phone" placeholder="+977-98XXXXXXXX" required>
+          </div>
+          <div class="field">
+            <label for="trek-dob">Date of birth</label>
+            <input type="date" id="trek-dob" name="dob" required>
+            <span class="helper">needed for your TIMS card and trekking permit</span>
+          </div>
+          <div class="field">
+            <label for="trek-address">Home address</label>
+            <textarea id="trek-address" name="address" rows="3" placeholder="Street, city, postal code and country" required></textarea>
+          </div>
+          <div class="field">
+            <label for="trek-select">Choose trek</label>
+            <select id="trek-select" name="trek" required>
+              <option value="annapurna-base-camp">Annapurna Base Camp Trek (10 Days — USD 890)</option>
+              <option value="mardi-himal">Mardi Himal Ridge Trek (6 Days — USD 560)</option>
+              <option value="poon-hill">Ghorepani Poon Hill Trek (5 Days — USD 440)</option>
+              <option value="khopra-danda">Khopra Danda Panorama Trek (8 Days — USD 720)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="trek-start">Start day</label>
+            <input type="date" id="trek-start" name="start_day" required>
+          </div>
+          <button type="submit" class="btn">Pay deposit with Khalti</button>
+        </form>
+      </section>
+
+      <aside class="panel aside">
+        <h2>Included in every trek</h2>
+        <ul>
+          <li>Annapurna Conservation Area Permit (ACAP) and TIMS card preparation.</li>
+          <li>Licensed Pokhara mountain guide and teahouse room reservations along the route.</li>
+          <li>Private jeep or bus transfer between Lakeside and the trailhead.</li>
+          <li>Pre-trek briefing at our Street 14, Lakeside office the afternoon before departure.</li>
+        </ul>
+        <div class="deposit-box">
+          <strong>Deposit &amp; Balance:</strong> A 20% deposit confirms your guide and permit slot. The remaining balance is due in Pokhara before departure.
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <h4>Pokhara Peak Treks Pvt. Ltd.</h4>
+        <p>Street 14, Lakeside, Ward 6</p>
+        <p>Pokhara 33700, Nepal</p>
+        <p>License: NTB-4821 • PAN: 607128495</p>
+      </div>
+      <div>
+        <h4>Lakeside Office</h4>
+        <p>Phone: +977-61-462819</p>
+        <p>Email: hello@pokhara-treks.test</p>
+      </div>
+      <div>
+        <h4>Useful Links</h4>
+        <p><a href="/#treks">Explore Treks</a></p>
+        <p><a href="/book.html">Book a Trek</a></p>
+        <p><a href="/privacy.html">Privacy notice</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie choices">
+    <div class="cookie-inner">
+      <p>We would like to use analytics cookies to improve our site. Nothing is set unless you agree.</p>
+      <div class="cookie-actions">
+        <button type="button" id="cookie-accept" class="cookie-btn-accept">Accept</button>
+        <button type="button" id="cookie-reject" class="cookie-btn-reject">Reject</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var banner = document.getElementById('cookie-banner');
+      var loaded = false;
+      function hasCookie(pair) {
+        return document.cookie.split(';').some(function (item) {
+          return item.trim() === pair;
+        });
+      }
+      function loadAfterConsent() {
+        if (loaded) return;
+        loaded = true;
+        var s = document.createElement('script');
+        s.src = 'https://www.google-analytics.com/analytics.js';
+        document.head.appendChild(s);
+      }
+      if (hasCookie('accepted_analytics=1') || hasCookie('rejected=1')) {
+        if (banner) banner.style.display = 'none';
+        if (hasCookie('accepted_analytics=1')) {
+          loadAfterConsent();
+        }
+      }
+      var acceptBtn = document.getElementById('cookie-accept');
+      var rejectBtn = document.getElementById('cookie-reject');
+      if (acceptBtn) {
+        acceptBtn.addEventListener('click', function () {
+          document.cookie = 'accepted_analytics=1; path=/';
+          if (banner) banner.style.display = 'none';
+          loadAfterConsent();
+        });
+      }
+      if (rejectBtn) {
+        rejectBtn.addEventListener('click', function () {
+          document.cookie = 'rejected=1; path=/';
+          if (banner) banner.style.display = 'none';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

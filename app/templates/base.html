@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}PolicyCheck Nepal{% endblock %}</title>
+  <link rel="stylesheet" href="/static/app.css">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">PolicyCheck Nepal</span>
+      </a>
+      <span class="brand-tag">Privacy policy &amp; browser check</span>
+    </div>
+  </header>
+
+  <main id="main" class="container page-main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Evidence for a human reviewer. PolicyCheck never decides whether a site has broken a law.</p>
+    </div>
+  </footer>
+</body>
+</html>

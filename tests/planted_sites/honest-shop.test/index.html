@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Honest Shop</title>
+  <style>
+    :root {
+      --bg: #faf6f1;
+      --surface: #ffffff;
+      --ink: #2c211b;
+      --muted: #66564c;
+      --brand: #9a4420;
+      --brand-dark: #7a3417;
+      --accent: #d4a373;
+      --border: #e6d9cc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      padding-bottom: 84px;
+    }
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 16px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--ink);
+    }
+    .header-note {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .hero {
+      background: linear-gradient(135deg, #3c2218 0%, #6d3119 60%, #9a4420 100%);
+      color: #fffaf5;
+      padding: 52px 0;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      line-height: 1.15;
+      margin: 0 0 12px;
+    }
+    .hero p {
+      margin: 0 0 14px;
+      color: #f6e7d8;
+      font-size: 1.05rem;
+    }
+    .hero .about-copy {
+      font-size: 0.96rem;
+      color: #e8d2be;
+      margin-bottom: 0;
+    }
+    .hero-photo {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 250, 245, 0.22);
+      box-shadow: 0 14px 30px rgba(26, 14, 9, 0.32);
+    }
+    .hero-photo img {
+      display: block;
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+    }
+    main {
+      padding: 48px 0;
+    }
+    .content-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.15fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 4px 16px rgba(44, 33, 27, 0.05);
+    }
+    .card h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+    }
+    .card-sub {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .craft-list {
+      list-style: none;
+      padding: 0;
+      margin: 18px 0 0;
+    }
+    .craft-list li {
+      padding: 10px 0;
+      border-top: 1px solid var(--border);
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+    .craft-list strong {
+      color: var(--ink);
+      display: block;
+      margin-bottom: 2px;
+    }
+    form label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-top: 14px;
+      margin-bottom: 5px;
+    }
+    form label:first-of-type { margin-top: 0; }
+    form input {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #d4c3b3;
+      border-radius: 8px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      background: #ffffff;
+    }
+    form button {
+      margin-top: 18px;
+      width: 100%;
+      background: var(--brand);
+      color: #ffffff;
+      border: none;
+      padding: 13px 20px;
+      border-radius: 8px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    form button:hover { background: var(--brand-dark); }
+    footer {
+      background: #231914;
+      color: #dfd2c6;
+      padding: 32px 0;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    footer p { margin: 3px 0; font-size: 0.9rem; }
+    footer strong { color: #ffffff; }
+    footer a {
+      color: #f3c499;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    footer a:hover { text-decoration: underline; }
+    .cookie-banner {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #1f1713;
+      color: #ffffff;
+      padding: 14px 20px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.25);
+      z-index: 100;
+      font-size: 0.92rem;
+    }
+    .cookie-banner button {
+      margin-top: 0;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #btn-accept {
+      background: var(--accent);
+      color: #1f1713;
+      border: none;
+    }
+    #btn-reject {
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid #a8988c;
+    }
+    @media (max-width: 760px) {
+      .hero-grid, .content-grid { grid-template-columns: 1fr; }
+      .hero-photo img { height: 220px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <div class="brand">
+        <svg width="28" height="28" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="28" height="28" rx="6" fill="#9a4420"/>
+          <path d="M7 13 H19 V17 C19 20, 16.5 22, 13 22 C9.5 22, 7 20, 7 17 Z" fill="#fffaf5"/>
+          <path d="M19 14 H21.5 C22.5 14, 22.5 18, 21.5 18 H19" fill="none" stroke="#fffaf5" stroke-width="1.8"/>
+        </svg>
+        <span>Honest Shop</span>
+      </div>
+      <span class="header-note">Patan Pottery &amp; Brassware • Kathmandu Valley</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Small-Batch Tea Ware</span>
+        <h1>Honest Shop</h1>
+        <p>Handcrafted ceramic tea sets delivered to your door.</p>
+        <p class="about-copy">Each set of clay cups and brass teapots is shaped and finished by local artisans in Patan, then carefully cushioned for doorstep delivery across the valley.</p>
+      </div>
+      <div class="hero-photo">
+        <img src="/img/hero.webp" alt="Handcrafted clay tea cups arranged beside a brass teapot" loading="lazy" width="600" height="400">
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div class="wrap content-grid">
+      <section class="card">
+        <h2>Crafted for daily chiya</h2>
+        <p class="card-sub">We work directly with family kilns in Lalitpur and Bhaktapur to keep traditional stoneware practical for modern homes.</p>
+        <ul class="craft-list">
+          <li><strong>Natural glazed stoneware</strong>Lead-free earthy finishes that hold warmth without burning your fingers.</li>
+          <li><strong>Paired brass teapots</strong>Hand-hammered pots balanced for clean pouring at the dining table.</li>
+          <li><strong>Safe valley delivery</strong>Packed in recycled corrugated boxes with cash or digital payment on arrival.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Place your order</h2>
+        <p class="card-sub">Share your name and email below and we will confirm stock and delivery timing.</p>
+        <form action="/order" method="post">
+          <label for="name">Full name</label>
+          <input id="name" name="name">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email">
+          <div><button type="submit">Place order</button></div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>
+        <p><strong>Honest Shop</strong></p>
+        <p>Mangal Bazar Lane, Patan, Lalitpur 44700</p>
+        <p>Open Sun–Fri, 10:00 AM – 6:30 PM</p>
+      </div>
+      <div>
+        <p><a href="/privacy.html">Privacy Policy</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="cookie-banner" class="cookie-banner">
+    <span>We use cookies for analytics, only if you agree.</span>
+    <button type="button" id="btn-accept">Accept all</button>
+    <button type="button" id="btn-reject">Reject</button>
+  </div>
+  <script>
+    (function () {
+      var banner = document.getElementById('cookie-banner');
+      function hasCookie(pair) {
+        return document.cookie.split(';').some(function (c) { return c.trim() === pair; });
+      }
+      function loadAnalytics() {
+        var s = document.createElement('script');
+        s.src = 'https://www.google-analytics.com/analytics.js';
+        document.head.appendChild(s);
+      }
+      if (hasCookie('accepted_analytics=1') || hasCookie('rejected=1')) {
+        banner.style.display = 'none';
+        if (hasCookie('accepted_analytics=1')) { loadAnalytics(); }
+      }
+      document.getElementById('btn-accept').addEventListener('click', function () {
+        document.cookie = 'accepted_analytics=1; path=/';
+        banner.style.display = 'none';
+        loadAnalytics();
+      });
+      document.getElementById('btn-reject').addEventListener('click', function () {
+        document.cookie = 'rejected=1; path=/';
+        banner.style.display = 'none';
+      });
+    })();
+  </script>
+</body>
+</html>

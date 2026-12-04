@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+
+{% block title %}Report: {{ r.url }} — PolicyCheck Nepal{% endblock %}
+
+{% block content %}
+<header class="panel report-header">
+  <p class="report-kicker url-wrap">
+    Report · {{ r.url }} · {{ r.created_text }} · scanned from {{ r.location }} · private link
+  </p>
+
+  <h1 class="report-headline">{{ r.headline }}</h1>
+
+  <div class="count-grid" aria-label="Summary counts">
+    <div class="count-tile tile-bad">
+      <span class="count-num">{{ r.counts.problems }}</span>
+      <span class="count-label">Needs a closer look</span>
+    </div>
+    <div class="count-tile tile-info">
+      <span class="count-num">{{ r.counts.unclear }}</span>
+      <span class="count-label">Could not tell</span>
+    </div>
+    <div class="count-tile tile-ok">
+      <span class="count-num">{{ r.counts.ok }}</span>
+      <span class="count-label">Agrees</span>
+    </div>
+    <div class="count-tile tile-grey">
+      <span class="count-num">{{ r.counts.not_observable }}</span>
+      <span class="count-label">Browser cannot see</span>
+    </div>
+  </div>
+
+  <div class="policy-bar">
+    {% if r.policy %}
+    <div class="policy-details">
+      <span class="policy-tag">Privacy policy</span>
+      <a href="{{ r.policy.url }}" class="mono url-wrap policy-link" rel="noopener noreferrer">{{ r.policy.url }}</a>
+      <span class="policy-meta">
+        {% if r.policy.lang_label %}<span>Language: {{ r.policy.lang_label }}</span>{% endif %}
+        {% if r.policy.found_via %}<span>Found via: {{ r.policy.found_via }}</span>{% endif %}
+        {% if r.policy.is_preeti %}<span class="preeti-flag">old Preeti font detected</span>{% endif %}
+      </span>
+    </div>
+    {% else %}
+    <div class="policy-details">
+      <span class="policy-tag policy-tag-missing">Privacy policy</span>
+      <span>No privacy policy was found.</span>
+    </div>
+    {% endif %}
+
+    <div class="seal-action">
+      <a href="{{ r.verify_url }}" class="btn btn-secondary">Check the evidence seal</a>
+    </div>
+  </div>
+</header>
+
+{% for group in r.groups %}
+<section class="report-group" aria-labelledby="group-{{ loop.index }}">
+  <div class="group-header">
+    <h2 id="group-{{ loop.index }}" class="group-title">{{ group.title }}</h2>
+    {% if group.intro %}
+    <p class="group-intro">{{ group.intro }}</p>
+    {% endif %}
+  </div>
+
+  <div class="finding-list">
+    {% for f in group.findings %}
+    <article class="finding-card finding-{{ f.status_class }}">
+      <div class="finding-top">
+        <span class="chip {{ f.status_class }}">{{ f.status_label }}</span>
+        <span class="rule-meta">{{ f.rule }} · {{ f.rule_title }}</span>
+      </div>
+
+      <h3 class="finding-title">{{ f.title }}</h3>
+
+      {% if f.detail %}
+      <p class="finding-detail">{{ f.detail }}</p>
+      {% endif %}
+
+      {% if f.quote or f.requests or f.fields or f.screenshots %}
+      <details class="evidence-details" open>
+        <summary class="evidence-summary">Evidence</summary>
+        <div class="evidence-body">
+          {% if f.quote %}
+          <div class="evidence-block evidence-policy">
+            <h4 class="evidence-heading">Policy says</h4>
+            <blockquote class="policy-quote">{{ f.quote }}</blockquote>
+            {% if f.policy_url %}
+            <p class="evidence-source">
+              Source: <a href="{{ f.policy_url }}" class="mono url-wrap" rel="noopener noreferrer">{{ f.policy_url }}</a>
+            </p>
+            {% endif %}
+          </div>
+          {% endif %}
+
+          {% if f.requests %}
+          <div class="evidence-block evidence-browser">
+            <h4 class="evidence-heading">Browser saw</h4>
+            <ul class="request-list">
+              {% for req in f.requests %}
+              <li class="request-item">
+                <div class="request-url mono url-wrap">{{ req.url }}</div>
+                <div class="request-meta">
+                  {% if req.entity %}<span class="meta-entity">{{ req.entity }}</span>{% endif %}
+                  {% if req.visit_label %}<span class="meta-pill">{{ req.visit_label }}</span>{% endif %}
+                  {% if req.t_text %}<span class="meta-time mono">{{ req.t_text }}</span>{% endif %}
+                  {% if req.before_choice %}<span class="tag-before-choice">before any choice</span>{% endif %}
+                </div>
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endif %}
+
+          {% if f.fields %}
+          <div class="evidence-block evidence-browser">
+            <h4 class="evidence-heading">Form asks for</h4>
+            <ul class="field-list">
+              {% for fld in f.fields %}
+              <li class="field-item">
+                <span class="field-kind">{{ fld.kind }}</span>
+                {% if fld.label %}<span class="field-label-text">{{ fld.label }}</span>{% endif %}
+                {% if fld.page_url %}<span class="field-page mono url-wrap">{{ fld.page_url }}</span>{% endif %}
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endif %}
+
+          {% if f.screenshots %}
+          <div class="evidence-block evidence-shots">
+            <h4 class="evidence-heading">Screenshots</h4>
+            <div class="shot-grid">
+              {% for shot in f.screenshots %}
+              <figure class="shot-card">
+                <a href="{{ shot.url }}" class="shot-link">
+                  <img src="{{ shot.url }}" alt="{{ shot.caption }}" loading="lazy">
+                </a>
+                <figcaption class="shot-caption">
+                  <span class="shot-text">{{ shot.caption }}</span>
+                  {% if shot.sha %}<span class="shot-sha mono url-wrap">sha256 {{ shot.sha }}</span>{% endif %}
+                </figcaption>
+              </figure>
+              {% endfor %}
+            </div>
+          </div>
+          {% endif %}
+        </div>
+      </details>
+      {% endif %}
+
+      {% if f.fix %}
+      <div class="fix-box">
+        <h4 class="fix-heading">How to fix</h4>
+        <p>{{ f.fix }}</p>
+      </div>
+      {% endif %}
+
+      {% if f.legal %}
+      <div class="legal-box">
+        {% for ref in f.legal %}
+        <p class="legal-item">Reference for a human reviewer: {{ ref.act }}, {{ ref.topic }}. {{ ref.note }}</p>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+
+<div class="report-footer-nav">
+  <a href="{{ r.verify_url }}" class="btn btn-secondary">Check the evidence seal</a>
+  <a href="/" class="text-link">Check another site</a>
+</div>
+{% endblock %}

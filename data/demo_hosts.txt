@@ -1,0 +1,11 @@
+# Demo mode only. These host names are sent to the local test server instead of the internet,
+# so planted sites can "call" well-known trackers without contacting any real company.
+# Every name ending in .test is also sent there.
+www.google-analytics.com
+www.googletagmanager.com
+securepubads.g.doubleclick.net
+connect.facebook.net
+khalti.com
+analytics.tiktok.com
+esewa.com.np
+static.hotjar.com

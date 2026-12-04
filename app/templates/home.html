@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}PolicyCheck Nepal — Check a website{% endblock %}
+
+{% block content %}
+<section class="hero hero-split">
+  <div class="hero-text">
+    <p class="eyebrow">Privacy policy &amp; browser check</p>
+    <h1>Compare what a website promises with what it actually does</h1>
+    <p class="lead">
+      PolicyCheck reads what a site says in its privacy policy, visits the site three times in a sealed-off browser
+      (once with no click, once clicking Accept, and once clicking Reject), and shows where the policy and real
+      behaviour disagree, with proof.
+    </p>
+    <ol class="hero-steps">
+      <li><span class="step-n">1</span>Reads the policy</li>
+      <li><span class="step-n">2</span>Watches three visits</li>
+      <li><span class="step-n">3</span>Shows the gaps, sealed</li>
+    </ol>
+  </div>
+  <img class="hero-art" src="/static/img/app-illustration.webp" width="900" height="502"
+       alt="A magnifying glass over a web page and a document">
+</section>
+
+{% if error %}
+<div class="alert alert-bad" role="alert">
+  <p class="alert-title">Could not start the check</p>
+  <p>{{ error }}</p>
+</div>
+{% endif %}
+
+<section class="panel scan-panel" aria-labelledby="scan-heading">
+  <h2 id="scan-heading" class="sr-only">Start a website check</h2>
+  <form method="post" action="/scan" class="scan-form">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <div class="field-group">
+      <label for="url" class="field-label">Website address</label>
+      <div class="input-row">
+        <input
+          id="url"
+          name="url"
+          type="text"
+          class="text-input mono"
+          placeholder="{{ 'early-tracker.test' if demo else 'https://www.example.com' }}"
+          inputmode="url"
+          autocomplete="off"
+          autocapitalize="none"
+          spellcheck="false"
+          required
+        >
+        <button type="submit" class="btn btn-primary">Check this site</button>
+      </div>
+    </div>
+  </form>
+
+  <div class="colour-key" aria-label="Colour guide">
+    <span class="key-item"><span class="swatch swatch-blue" aria-hidden="true"></span>Policy says</span>
+    <span class="key-item"><span class="swatch swatch-amber" aria-hidden="true"></span>Site does</span>
+    <span class="key-item"><span class="swatch swatch-crimson" aria-hidden="true"></span>Needs attention</span>
+    <span class="key-item"><span class="swatch swatch-green" aria-hidden="true"></span>Agrees</span>
+  </div>
+</section>
+
+<section class="panel demo-panel" aria-labelledby="demo-heading">
+  <div class="demo-header">
+    <h2 id="demo-heading">Demo test sites</h2>
+    <p class="demo-note">
+      {% if demo %}Demo mode: only the planted test sites below can be scanned. Real websites are switched off until ethics approval.
+      {% else %}Made-up shops and services with known privacy faults planted in them. Open one to look around, or check it to see what the tool finds. Any public website can be checked too.{% endif %}
+    </p>
+  </div>
+
+  {% if demo_sites %}
+  <ul class="demo-list">
+    {% for site in demo_sites %}
+    <li class="demo-item">
+      <div class="demo-info">
+        {% if site.public %}<a class="demo-host mono url-wrap" href="{{ site.url }}" rel="noopener" target="_blank">{{ site.url }}</a>
+        {% else %}<code class="demo-host mono url-wrap">{{ site.host }}</code>{% endif %}
+        <p class="demo-about">{{ site.about }}</p>
+      </div>
+      <form method="post" action="/scan" class="demo-form">
+        <input type="hidden" name="url" value="{{ site.url }}">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <button type="submit" class="btn btn-secondary">Check</button>
+      </form>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</section>
+
+<section class="panel scope-panel" aria-labelledby="scope-heading">
+  <h2 id="scope-heading">What it does not do</h2>
+  <ul class="scope-list">
+    <li>It does not log in to accounts or enter passwords.</li>
+    <li>It does not submit forms or type personal details into pages.</li>
+    <li>It does not judge the law — it records evidence so a person can decide.</li>
+  </ul>
+</section>
+{% endblock %}

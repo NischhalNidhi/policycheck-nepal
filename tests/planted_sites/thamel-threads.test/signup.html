@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create Your Account — Thamel Threads</title>
+  <script src="https://www.google-analytics.com/analytics.js"></script>
+  <script src="https://connect.facebook.net/en_US/fbevents.js"></script>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --ink: #1f2421;
+      --muted: #5c5f58;
+      --brand: #9a3412;
+      --brand-dark: #7c2d12;
+      --accent: #d97706;
+      --border: #e7dfd5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      padding-bottom: 84px;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 16px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+    nav { display: flex; gap: 22px; flex-wrap: wrap; }
+    nav a { text-decoration: none; color: var(--ink); font-weight: 600; font-size: 0.96rem; }
+    nav a:hover { color: var(--brand); }
+    main { padding: 48px 20px; }
+    .form-layout {
+      max-width: 920px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: 0 4px 16px rgba(31, 36, 33, 0.05);
+    }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      margin: 0 0 8px;
+      font-size: 1.9rem;
+    }
+    .lead { color: var(--muted); margin: 0 0 24px; }
+    .field { margin-bottom: 18px; }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.94rem;
+    }
+    input {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #cfc5b9;
+      border-radius: 6px;
+      font-size: 0.98rem;
+      background: #ffffff;
+    }
+    input:focus {
+      outline: 2px solid #f59e0b;
+      border-color: var(--brand);
+    }
+    .helper {
+      display: block;
+      margin-top: 5px;
+      font-size: 0.85rem;
+      color: var(--brand);
+      font-weight: 500;
+    }
+    .btn {
+      width: 100%;
+      background: var(--brand);
+      color: #ffffff;
+      border: none;
+      padding: 13px 20px;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--brand-dark); }
+    .perks h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      margin: 0 0 12px;
+      font-size: 1.35rem;
+    }
+    .perks ul {
+      padding-left: 18px;
+      margin: 0;
+      color: var(--muted);
+    }
+    .perks li { margin-bottom: 10px; }
+    footer {
+      background: #1a1614;
+      color: #d6cbc2;
+      padding: 40px 0;
+      margin-top: 24px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+    footer h4 { color: #ffffff; margin: 0 0 10px; }
+    footer p { margin: 4px 0; font-size: 0.92rem; }
+    footer a { color: #f5c396; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .footer-links { list-style: none; padding: 0; margin: 0; }
+    .footer-links li { margin-bottom: 6px; }
+    .cookie-banner {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #1f2421;
+      color: #ffffff;
+      padding: 16px 20px;
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.25);
+      z-index: 100;
+    }
+    .cookie-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .cookie-inner p { margin: 0; font-size: 0.94rem; }
+    .cookie-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .cookie-btn-accept {
+      background: var(--accent);
+      color: #1a1614;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cookie-btn-reject {
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid #9ca3af;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    @media (max-width: 760px) {
+      .form-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="/">
+        <svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="#9a3412"/>
+          <path d="M7 22 L16 8 L25 22 Z" fill="none" stroke="#fffaf5" stroke-width="2.2"/>
+          <path d="M11 22 L16 14 L21 22" fill="none" stroke="#f59e0b" stroke-width="2"/>
+        </svg>
+        <span>Thamel Threads</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/#new-arrivals">New arrivals</a>
+        <a href="/signup.html">Sign up</a>
+        <a href="/checkout.html">Checkout</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="form-layout">
+      <section class="panel">
+        <h1>Create your account</h1>
+        <p class="lead">Save your delivery details, view past orders and receive seasonal showroom invitations.</p>
+        <form method="post" action="/signup">
+          <div class="field">
+            <label for="signup-name">Full name</label>
+            <input type="text" id="signup-name" name="name" placeholder="Aarav Shrestha" required>
+          </div>
+          <div class="field">
+            <label for="signup-email">Email</label>
+            <input type="email" id="signup-email" name="email" placeholder="aarav@example.com" required>
+          </div>
+          <div class="field">
+            <label for="signup-phone">Mobile number</label>
+            <input type="tel" id="signup-phone" name="phone" placeholder="98XXXXXXXX" required>
+          </div>
+          <div class="field">
+            <label for="signup-dob">Date of birth</label>
+            <input type="date" id="signup-dob" name="dob">
+            <span class="helper">We send you a gift on your birthday!</span>
+          </div>
+          <div class="field">
+            <label for="signup-password">Password</label>
+            <input type="password" id="signup-password" name="password" minlength="8" required>
+          </div>
+          <button type="submit" class="btn">Create account</button>
+        </form>
+      </section>
+
+      <aside class="panel perks">
+        <h2>Member benefits</h2>
+        <ul>
+          <li>Faster checkout for Kathmandu Valley and nationwide cash-on-delivery orders.</li>
+          <li>Early access to limited-run Palpali Dhaka and winter pashmina releases.</li>
+          <li>Order history tracking and easy seven-day garment size exchange.</li>
+          <li>Free tailoring hem adjustment at our Thamel showroom.</li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <h4>Thamel Threads Apparel Pvt. Ltd.</h4>
+        <p>Chaksibari Marg, Ward 26, Thamel</p>
+        <p>Kathmandu 44600, Nepal</p>
+        <p>PAN: 604819273</p>
+      </div>
+      <div>
+        <h4>Customer Care</h4>
+        <p>Phone: +977-1-4701982</p>
+        <p>Hours: Sun–Fri, 10:00 AM – 7:00 PM</p>
+        <p>Email: care@thamel-threads.test</p>
+      </div>
+      <div>
+        <h4>Store Links</h4>
+        <ul class="footer-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/signup.html">Create account</a></li>
+          <li><a href="/checkout.html">Checkout</a></li>
+          <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <div id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie choices">
+    <div class="cookie-inner">
+      <p>We use cookies to give you the best shopping experience.</p>
+      <div class="cookie-actions">
+        <button type="button" id="cookie-accept" class="cookie-btn-accept">Accept all</button>
+        <button type="button" id="cookie-reject" class="cookie-btn-reject">Reject all</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var banner = document.getElementById('cookie-banner');
+      function hasCookie(pair) {
+        return document.cookie.split(';').some(function (item) {
+          return item.trim() === pair;
+        });
+      }
+      if (hasCookie('accepted_analytics=1') || hasCookie('rejected=1')) {
+        if (banner) banner.style.display = 'none';
+      }
+      var acceptBtn = document.getElementById('cookie-accept');
+      var rejectBtn = document.getElementById('cookie-reject');
+      if (acceptBtn) {
+        acceptBtn.addEventListener('click', function () {
+          document.cookie = 'accepted_analytics=1; path=/';
+          if (banner) banner.style.display = 'none';
+        });
+      }
+      if (rejectBtn) {
+        rejectBtn.addEventListener('click', function () {
+          document.cookie = 'rejected=1; path=/';
+          if (banner) banner.style.display = 'none';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

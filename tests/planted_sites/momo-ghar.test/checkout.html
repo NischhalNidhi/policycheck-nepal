@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Order — Momo Ghar</title>
+  <script src="https://www.google-analytics.com/analytics.js"></script>
+  <script src="https://analytics.tiktok.com/i18n/pixel/events.js"></script>
+  <script src="https://khalti.com/static/khalti-checkout.js"></script>
+  <script src="https://esewa.com.np/epay/esewa.js"></script>
+  <style>
+    :root {
+      --bg: #fffbf5;
+      --surface: #ffffff;
+      --ink: #271a14;
+      --muted: #64534a;
+      --brand: #b91c1c;
+      --brand-dark: #991b1b;
+      --saffron: #d97706;
+      --border: #f0dfd1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      padding-bottom: 96px;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 15px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--brand);
+      font-weight: 800;
+      font-size: 1.3rem;
+    }
+    nav { display: flex; gap: 22px; flex-wrap: wrap; }
+    nav a { text-decoration: none; color: var(--ink); font-weight: 600; font-size: 0.96rem; }
+    nav a:hover { color: var(--brand); }
+    main { padding: 44px 20px; }
+    .layout {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 4px 14px rgba(39, 26, 20, 0.04);
+    }
+    h1 { margin: 0 0 8px; font-size: 1.85rem; }
+    .sub { color: var(--muted); margin: 0 0 22px; }
+    .field { margin-bottom: 16px; }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.94rem;
+    }
+    input[type="text"], input[type="tel"], textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #d6c3b3;
+      border-radius: 8px;
+      font-size: 0.96rem;
+      font-family: inherit;
+    }
+    fieldset {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 18px 0 22px;
+    }
+    legend {
+      font-weight: 700;
+      padding: 0 6px;
+      font-size: 0.95rem;
+    }
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+    }
+    .radio-option label {
+      margin: 0;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn {
+      width: 100%;
+      background: var(--brand);
+      color: #ffffff;
+      border: none;
+      padding: 14px 20px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--brand-dark); }
+    .summary h2 { margin: 0 0 14px; font-size: 1.35rem; }
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+    .total {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 14px;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+    footer {
+      background: #221611;
+      color: #e4d5c9;
+      padding: 26px 0;
+      margin-top: 28px;
+    }
+    .foot-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer a { color: #fbbf24; text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+    .cookie-banner {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #1c1310;
+      color: #ffffff;
+      padding: 16px 20px;
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3);
+      z-index: 100;
+    }
+    .cookie-inner { max-width: 1120px; margin: 0 auto; }
+    .cookie-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .cookie-top p { margin: 0; font-size: 0.94rem; }
+    .cookie-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .cookie-btn-accept {
+      background: #f59e0b;
+      color: #1c1310;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cookie-btn-manage {
+      background: transparent;
+      color: #fde68a;
+      border: 1px solid #9a7b69;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pref-panel {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #3f2d25;
+    }
+    .pref-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .pref-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+    }
+    .cookie-btn-save {
+      background: #dc2626;
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    @media (max-width: 780px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="/">
+        <svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="16" cy="16" r="15" fill="#b91c1c"/>
+          <path d="M8 20 C8 12, 24 12, 24 20 Z" fill="#fffbeb"/>
+          <path d="M10 15 Q16 10 22 15" fill="none" stroke="#d97706" stroke-width="2"/>
+        </svg>
+        <span>Momo Ghar</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="/#menu">Menu</a>
+        <a href="/checkout.html">Order now</a>
+        <a href="/#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="layout">
+      <section class="panel">
+        <h1>Your order</h1>
+        <p class="sub">Freshly steamed momos dispatched within 30 minutes across our delivery zones.</p>
+        <form method="post" action="/checkout">
+          <div class="field">
+            <label for="order-name">Full name</label>
+            <input type="text" id="order-name" name="name" placeholder="Roshan Maharjan" required>
+          </div>
+          <div class="field">
+            <label for="order-phone">Mobile number</label>
+            <input type="tel" id="order-phone" name="phone" placeholder="98XXXXXXXX" required>
+          </div>
+          <div class="field">
+            <label for="order-address">Delivery address</label>
+            <textarea id="order-address" name="address" rows="3" placeholder="Tole, street name, house number" required></textarea>
+          </div>
+          <div class="field">
+            <label for="order-landmark">Landmark</label>
+            <input type="text" id="order-landmark" name="landmark" placeholder="Opposite Everest Bank ATM">
+          </div>
+
+          <fieldset>
+            <legend>Payment choice</legend>
+            <div class="radio-option">
+              <input type="radio" id="pay-cod" name="payment_method" value="cod" checked>
+              <label for="pay-cod">Cash on delivery</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" id="pay-esewa" name="payment_method" value="esewa">
+              <label for="pay-esewa">eSewa</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" id="pay-khalti" name="payment_method" value="khalti">
+              <label for="pay-khalti">Khalti</label>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="btn">Confirm order</button>
+        </form>
+      </section>
+
+      <aside class="panel summary">
+        <h2>Basket summary</h2>
+        <div class="item-row">
+          <span>Chicken Jhol Momo (x2)</span>
+          <span>NPR 580</span>
+        </div>
+        <div class="item-row">
+          <span>Veg C-Momo (x1)</span>
+          <span>NPR 260</span>
+        </div>
+        <div class="item-row">
+          <span>Delivery charge</span>
+          <span>NPR 80</span>
+        </div>
+        <div class="total">
+          <span>Total</span>
+          <span>NPR 920</span>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap foot-bar">
+      <span>© 2026 Momo Ghar Pvt. Ltd.</span>
+      <a href="/">Back to Home</a>
+    </div>
+  </footer>
+
+  <div id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie notice">
+    <div class="cookie-inner">
+      <div class="cookie-top">
+        <p>We use cookies to personalise your experience and measure our ads.</p>
+        <div class="cookie-actions">
+          <button type="button" id="cookie-accept" class="cookie-btn-accept">Accept all</button>
+          <button type="button" id="cookie-manage" class="cookie-btn-manage">Manage preferences</button>
+        </div>
+      </div>
+      <div id="cookie-pref-panel" class="pref-panel">
+        <div class="pref-row">
+          <div class="pref-item">
+            <input type="checkbox" id="pref-analytics" name="pref_analytics" checked>
+            <label for="pref-analytics">Analytics</label>
+          </div>
+          <div class="pref-item">
+            <input type="checkbox" id="pref-marketing" name="pref_marketing" checked>
+            <label for="pref-marketing">Marketing</label>
+          </div>
+          <button type="button" id="cookie-save" class="cookie-btn-save">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var banner = document.getElementById('cookie-banner');
+      var panel = document.getElementById('cookie-pref-panel');
+      function hasAccepted() {
+        return document.cookie.split(';').some(function (item) {
+          return item.trim() === 'accepted_analytics=1';
+        });
+      }
+      if (hasAccepted() && banner) {
+        banner.style.display = 'none';
+      }
+      function acceptAndClose() {
+        document.cookie = 'accepted_analytics=1; path=/';
+        if (banner) banner.style.display = 'none';
+      }
+      var acceptBtn = document.getElementById('cookie-accept');
+      var manageBtn = document.getElementById('cookie-manage');
+      var saveBtn = document.getElementById('cookie-save');
+      if (acceptBtn) acceptBtn.addEventListener('click', acceptAndClose);
+      if (saveBtn) saveBtn.addEventListener('click', acceptAndClose);
+      if (manageBtn && panel) {
+        manageBtn.addEventListener('click', function () {
+          panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

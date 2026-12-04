@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Momo Ghar — Hot Momos Delivered Across Kathmandu</title>
+  <script src="https://www.google-analytics.com/analytics.js"></script>
+  <script src="https://analytics.tiktok.com/i18n/pixel/events.js"></script>
+  <style>
+    :root {
+      --bg: #fffbf5;
+      --surface: #ffffff;
+      --ink: #271a14;
+      --muted: #64534a;
+      --brand: #b91c1c;
+      --brand-dark: #991b1b;
+      --saffron: #d97706;
+      --border: #f0dfd1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      padding-bottom: 96px;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 15px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--brand);
+      font-weight: 800;
+      font-size: 1.3rem;
+    }
+    nav { display: flex; gap: 22px; flex-wrap: wrap; }
+    nav a { text-decoration: none; color: var(--ink); font-weight: 600; font-size: 0.96rem; }
+    nav a:hover { color: var(--brand); }
+    .hero {
+      background: linear-gradient(125deg, #7f1d1d 0%, #b91c1c 58%, #d97706 100%);
+      color: #fffdf9;
+      padding: 64px 20px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.2rem);
+      line-height: 1.12;
+      margin: 0 0 14px;
+    }
+    .hero p {
+      font-size: 1.06rem;
+      color: #ffedd5;
+      margin: 0 0 24px;
+      max-width: 520px;
+    }
+    .hero-photo {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 14px 30px rgba(39, 12, 8, 0.3);
+    }
+    .hero-photo img {
+      display: block;
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--brand);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      font-size: 0.94rem;
+    }
+    .btn:hover { background: var(--brand-dark); }
+    .btn-white {
+      background: #ffffff;
+      color: var(--brand-dark);
+    }
+    .btn-white:hover { background: #fef3c7; }
+    section { padding: 54px 0; }
+    h2 {
+      font-size: 1.85rem;
+      margin: 0 0 8px;
+    }
+    .sub { color: var(--muted); margin: 0 0 28px; }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .dish {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 12px rgba(39, 26, 20, 0.04);
+    }
+    .dish-art {
+      height: 190px;
+      overflow: hidden;
+      background: #f5e6d8;
+    }
+    .dish-art img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .dish-body {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .dish-cat {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--saffron);
+      font-weight: 700;
+    }
+    .dish h3 { margin: 5px 0 6px; font-size: 1.1rem; }
+    .dish p { margin: 0 0 16px; color: var(--muted); font-size: 0.9rem; flex: 1; }
+    .dish-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+    .price { font-weight: 800; font-size: 1.05rem; }
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+    }
+    .area-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      list-style: none;
+      padding: 0;
+      margin: 16px 0 0;
+    }
+    .area-list li {
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+    }
+    .track-form label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .track-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .track-row input {
+      flex: 1;
+      min-width: 190px;
+      padding: 11px 13px;
+      border: 1px solid #d6c3b3;
+      border-radius: 8px;
+      font-size: 0.96rem;
+    }
+    .about-band {
+      background: #fff3e6;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    footer {
+      background: #221611;
+      color: #e4d5c9;
+      padding: 38px 0;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+    footer h4 { color: #ffffff; margin: 0 0 10px; }
+    footer p { margin: 4px 0; font-size: 0.92rem; }
+    footer a { color: #fbbf24; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .cookie-banner {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #1c1310;
+      color: #ffffff;
+      padding: 16px 20px;
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3);
+      z-index: 100;
+    }
+    .cookie-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .cookie-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .cookie-top p { margin: 0; font-size: 0.94rem; }
+    .cookie-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .cookie-btn-accept {
+      background: #f59e0b;
+      color: #1c1310;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cookie-btn-manage {
+      background: transparent;
+      color: #fde68a;
+      border: 1px solid #9a7b69;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pref-panel {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #3f2d25;
+    }
+    .pref-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .pref-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+    }
+    .cookie-btn-save {
+      background: #dc2626;
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    @media (max-width: 780px) {
+      .hero-grid, .split-grid { grid-template-columns: 1fr; }
+      .hero-photo img { height: 220px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="/">
+        <svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="16" cy="16" r="15" fill="#b91c1c"/>
+          <path d="M8 20 C8 12, 24 12, 24 20 Z" fill="#fffbeb"/>
+          <path d="M10 15 Q16 10 22 15" fill="none" stroke="#d97706" stroke-width="2"/>
+        </svg>
+        <span>Momo Ghar</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="/#menu">Menu</a>
+        <a href="/checkout.html">Order now</a>
+        <a href="/#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill">Open Daily 10:30 AM – 10:00 PM</span>
+        <h1>Hot momos in 30 minutes</h1>
+        <p>Hand-pleated every morning in our Jhamsikhel and Baneshwor kitchens, steamed to order and paired with roasted sesame-tomato jhol achar.</p>
+        <a class="btn btn-white" href="/checkout.html">Order now</a>
+      </div>
+      <div class="hero-photo">
+        <img src="/img/hero.webp" alt="Steaming basket of Nepali momos served with chiya" loading="lazy" width="600" height="400">
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="wrap">
+      <h2>Kathmandu's Favourite Menu</h2>
+      <p class="sub">Freshly prepared Nepali dumplings, noodles and valley snacks delivered hot to your door.</p>
+
+      <div class="menu-grid">
+        <article class="dish">
+          <div class="dish-art">
+            <img src="/img/buff.webp" alt="Steamed buff momo with spicy tomato achar" loading="lazy" width="480" height="320">
+          </div>
+          <div class="dish-body">
+            <span class="dish-cat">House Classic</span>
+            <h3>Steamed Buff Momo</h3>
+            <p>Ten juicy minced buff momos spiced with timur, ginger and fresh coriander, served with spicy tomato achar.</p>
+            <div class="dish-foot">
+              <span class="price">NPR 220</span>
+              <a class="btn" href="/checkout.html">Order now</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="dish">
+          <div class="dish-art">
+            <img src="/img/jhol.webp" alt="Chicken jhol momo in warm sesame soup" loading="lazy" width="480" height="320">
+          </div>
+          <div class="dish-body">
+            <span class="dish-cat">Best Seller</span>
+            <h3>Chicken Jhol Momo</h3>
+            <p>Tender steamed chicken dumplings immersed in warm, tangy soybean and roasted sesame jhol soup.</p>
+            <div class="dish-foot">
+              <span class="price">NPR 290</span>
+              <a class="btn" href="/checkout.html">Order now</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="dish">
+          <div class="dish-art">
+            <img src="/img/cmomo.webp" alt="Spicy stir-fried veg C-momo with peppers" loading="lazy" width="480" height="320">
+          </div>
+          <div class="dish-body">
+            <span class="dish-cat">Spicy Stir-Fry</span>
+            <h3>Veg C-Momo</h3>
+            <p>Pan-fried cabbage, paneer and herb momos tossed with bell peppers, onions and sweet-hot chilli glaze.</p>
+            <div class="dish-foot">
+              <span class="price">NPR 260</span>
+              <a class="btn" href="/checkout.html">Order now</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="dish">
+          <div class="dish-art">
+            <img src="/img/kothey.webp" alt="Pan-seared kothey chicken momo" loading="lazy" width="480" height="320">
+          </div>
+          <div class="dish-body">
+            <span class="dish-cat">Crispy Base</span>
+            <h3>Kothey Chicken Momo</h3>
+            <p>Half-steamed, half-pan-seared elongated momos with golden crispy bottoms and house garlic dip.</p>
+            <div class="dish-foot">
+              <span class="price">NPR 310</span>
+              <a class="btn" href="/checkout.html">Order now</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="dish">
+          <div class="dish-art">
+            <img src="/img/chowmein.webp" alt="Kathmandu buff chowmein stir-fried noodles" loading="lazy" width="480" height="320">
+          </div>
+          <div class="dish-body">
+            <span class="dish-cat">Wok Noodles</span>
+            <h3>Kathmandu Buff Chowmein</h3>
+            <p>High-flame tossed noodles with spiced buff strips, crisp cabbage, spring onion and smoky soy seasoning.</p>
+            <div class="dish-foot">
+              <span class="price">NPR 240</span>
+              <a class="btn" href="/checkout.html">Order now</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="dish">
+          <div class="dish-art">
+            <img src="/img/thukpa.webp" alt="Himalayan chicken thukpa noodle soup" loading="lazy" width="480" height="320">
+          </div>
+          <div class="dish-body">
+            <span class="dish-cat">Comfort Bowl</span>
+            <h3>Himalayan Chicken Thukpa</h3>
+            <p>Steaming hand-pulled noodle broth simmered with garlic, Nepali herbs, greens and shredded chicken.</p>
+            <div class="dish-foot">
+              <span class="price">NPR 280</span>
+              <a class="btn" href="/checkout.html">Order now</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="dish">
+          <div class="dish-art">
+            <img src="/img/selroti.webp" alt="Crispy sel roti rings with aloo achar" loading="lazy" width="480" height="320">
+          </div>
+          <div class="dish-body">
+            <span class="dish-cat">Valley Snack</span>
+            <h3>Sel Roti with Aloo Achar</h3>
+            <p>Two crisp, lightly sweet homemade rice-flour rings paired with fenugreek-tempered potato achar.</p>
+            <div class="dish-foot">
+              <span class="price">NPR 160</span>
+              <a class="btn" href="/checkout.html">Order now</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="dish">
+          <div class="dish-art">
+            <img src="/img/paneer.webp" alt="Paneer sadeko momo with herbs and chillies" loading="lazy" width="480" height="320">
+          </div>
+          <div class="dish-body">
+            <span class="dish-cat">Vegetarian</span>
+            <h3>Paneer Sadeko Momo</h3>
+            <p>Steamed cottage cheese momos marinated in mustard oil, green chillies, red onion and zesty lime.</p>
+            <div class="dish-foot">
+              <span class="price">NPR 300</span>
+              <a class="btn" href="/checkout.html">Order now</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-band" id="about">
+    <div class="wrap split-grid">
+      <div class="box">
+        <h2>Delivery Areas</h2>
+        <p>Our thermal-boxed riders deliver directly from our valley kitchens to keep your jhol hot and your kothey crisp. Currently serving:</p>
+        <ul class="area-list">
+          <li>Thamel</li>
+          <li>Baneshwor</li>
+          <li>Lalitpur</li>
+          <li>Bhaktapur</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h2>Track your order</h2>
+        <p>Enter the mobile number used at checkout to see live kitchen and rider status.</p>
+        <form class="track-form" method="post" action="/track">
+          <label for="track-phone">Mobile number</label>
+          <div class="track-row">
+            <input type="tel" id="track-phone" name="phone" placeholder="98XXXXXXXX" required>
+            <button type="submit" class="btn">Track</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <h4>Momo Ghar Pvt. Ltd.</h4>
+        <p>Jhamsikhel Road, Ward 3, Lalitpur 44700, Nepal</p>
+        <p>PAN: 609341852</p>
+      </div>
+      <div>
+        <h4>Order Desk</h4>
+        <p>Phone: +977-1-5528491</p>
+        <p>Daily Delivery: 10:30 AM – 10:00 PM</p>
+      </div>
+      <div>
+        <h4>Information</h4>
+        <p>© 2026 Momo Ghar Pvt. Ltd.</p>
+        <p><a href="/terms-privacy.html">Terms &amp; Privacy</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie notice">
+    <div class="cookie-inner">
+      <div class="cookie-top">
+        <p>We use cookies to personalise your experience and measure our ads.</p>
+        <div class="cookie-actions">
+          <button type="button" id="cookie-accept" class="cookie-btn-accept">Accept all</button>
+          <button type="button" id="cookie-manage" class="cookie-btn-manage">Manage preferences</button>
+        </div>
+      </div>
+      <div id="cookie-pref-panel" class="pref-panel">
+        <div class="pref-row">
+          <div class="pref-item">
+            <input type="checkbox" id="pref-analytics" name="pref_analytics" checked>
+            <label for="pref-analytics">Analytics</label>
+          </div>
+          <div class="pref-item">
+            <input type="checkbox" id="pref-marketing" name="pref_marketing" checked>
+            <label for="pref-marketing">Marketing</label>
+          </div>
+          <button type="button" id="cookie-save" class="cookie-btn-save">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var banner = document.getElementById('cookie-banner');
+      var panel = document.getElementById('cookie-pref-panel');
+      function hasAccepted() {
+        return document.cookie.split(';').some(function (item) {
+          return item.trim() === 'accepted_analytics=1';
+        });
+      }
+      if (hasAccepted() && banner) {
+        banner.style.display = 'none';
+      }
+      function acceptAndClose() {
+        document.cookie = 'accepted_analytics=1; path=/';
+        if (banner) banner.style.display = 'none';
+      }
+      var acceptBtn = document.getElementById('cookie-accept');
+      var manageBtn = document.getElementById('cookie-manage');
+      var saveBtn = document.getElementById('cookie-save');
+      if (acceptBtn) acceptBtn.addEventListener('click', acceptAndClose);
+      if (saveBtn) saveBtn.addEventListener('click', acceptAndClose);
+      if (manageBtn && panel) {
+        manageBtn.addEventListener('click', function () {
+          panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

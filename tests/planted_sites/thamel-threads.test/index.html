@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thamel Threads — Handcrafted Nepali Apparel</title>
+  <script src="https://www.google-analytics.com/analytics.js"></script>
+  <script src="https://connect.facebook.net/en_US/fbevents.js"></script>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --ink: #1f2421;
+      --muted: #5c5f58;
+      --brand: #9a3412;
+      --brand-dark: #7c2d12;
+      --accent: #d97706;
+      --border: #e7dfd5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      padding-bottom: 84px;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 16px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: 0.02em;
+    }
+    nav {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+    nav a:hover { color: var(--brand); }
+    .hero {
+      background: linear-gradient(135deg, #2b1d17 0%, #6b2514 55%, #b45309 100%);
+      color: #fffaf5;
+      padding: 64px 20px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      margin: 0 0 16px;
+    }
+    .hero p {
+      font-size: 1.05rem;
+      color: #f5e9dc;
+      margin: 0 0 26px;
+      max-width: 540px;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--brand);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 6px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      font-size: 0.96rem;
+    }
+    .btn:hover { background: var(--brand-dark); }
+    .btn-light {
+      background: #fffaf5;
+      color: var(--brand-dark);
+    }
+    .btn-light:hover { background: #f3e5d6; }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #fffaf5;
+      color: #fffaf5;
+      margin-left: 10px;
+    }
+    .hero-art {
+      background: rgba(255, 250, 245, 0.08);
+      border: 1px solid rgba(255, 250, 245, 0.22);
+      border-radius: 14px;
+      padding: 10px;
+      overflow: hidden;
+    }
+    .hero-art img {
+      display: block;
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    section { padding: 56px 0; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .section-head h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.85rem;
+      margin: 0;
+    }
+    .section-head p {
+      margin: 4px 0 0;
+      color: var(--muted);
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 14px rgba(31, 36, 33, 0.04);
+    }
+    .card-thumb {
+      height: 220px;
+      overflow: hidden;
+      background: #efe6da;
+    }
+    .card-thumb img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .card-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .tag {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--brand);
+      font-weight: 700;
+    }
+    .card h3 {
+      margin: 6px 0 8px;
+      font-size: 1.15rem;
+    }
+    .card p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      flex: 1;
+    }
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .price {
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--ink);
+    }
+    .craft-strip {
+      background: #f2ebe1;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .craft-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .craft-item {
+      background: var(--surface);
+      padding: 20px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .craft-item h3 { margin: 0 0 6px; font-size: 1.04rem; }
+    .craft-item p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .newsletter-box {
+      background: #231915;
+      color: #fffaf5;
+      border-radius: 14px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .newsletter-box h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      margin: 0 0 8px;
+    }
+    .newsletter-box p { margin: 0; color: #e5d4c5; }
+    .newsletter-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .newsletter-form label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #f5e9dc;
+    }
+    .newsletter-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .newsletter-row input {
+      flex: 1;
+      min-width: 210px;
+      padding: 12px 14px;
+      border-radius: 6px;
+      border: 1px solid #59443a;
+      background: #ffffff;
+      font-size: 0.96rem;
+    }
+    footer {
+      background: #1a1614;
+      color: #d6cbc2;
+      padding: 40px 0;
+      margin-top: 24px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+    footer h4 { color: #ffffff; margin: 0 0 10px; }
+    footer p { margin: 4px 0; font-size: 0.92rem; }
+    footer a { color: #f5c396; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .footer-links li { margin-bottom: 6px; }
+    .cookie-banner {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #1f2421;
+      color: #ffffff;
+      padding: 16px 20px;
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.25);
+      z-index: 100;
+    }
+    .cookie-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .cookie-inner p { margin: 0; font-size: 0.94rem; }
+    .cookie-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .cookie-btn-accept {
+      background: var(--accent);
+      color: #1a1614;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cookie-btn-reject {
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid #9ca3af;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    @media (max-width: 780px) {
+      .hero-grid, .newsletter-box { grid-template-columns: 1fr; }
+      .hero-art img { height: 220px; }
+      .btn-outline { margin-left: 0; margin-top: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="/">
+        <svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="#9a3412"/>
+          <path d="M7 22 L16 8 L25 22 Z" fill="none" stroke="#fffaf5" stroke-width="2.2"/>
+          <path d="M11 22 L16 14 L21 22" fill="none" stroke="#f59e0b" stroke-width="2"/>
+        </svg>
+        <span>Thamel Threads</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/#new-arrivals">New arrivals</a>
+        <a href="/signup.html">Sign up</a>
+        <a href="/checkout.html">Checkout</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Autumn &amp; Winter Loom Collection</span>
+        <h1>Nepali heritage weaves tailored for everyday life.</h1>
+        <p>From Palpali handwoven Dhaka topis to soft Mustang pashmina shawls and highland hemp outerwear, every piece is cut and stitched in Kathmandu Valley workshops.</p>
+        <a class="btn btn-light" href="/#new-arrivals">Browse new arrivals</a>
+        <a class="btn btn-outline" href="/signup.html">Join loyalty club</a>
+      </div>
+      <div class="hero-art">
+        <img src="/img/hero.webp" alt="Handwoven pashmina shawl and Dhaka topi displayed on a boutique table" loading="lazy" width="600" height="400">
+      </div>
+    </div>
+  </section>
+
+  <section id="new-arrivals">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>New Arrivals</h2>
+          <p>Cash on delivery across Kathmandu, Lalitpur, Bhaktapur, Pokhara and major cities.</p>
+        </div>
+        <a class="btn" href="/checkout.html">Go to checkout</a>
+      </div>
+
+      <div class="product-grid">
+        <article class="card">
+          <div class="card-thumb">
+            <img src="/img/topi.webp" alt="Palpali handloom Dhaka topi" loading="lazy" width="480" height="320">
+          </div>
+          <div class="card-body">
+            <span class="tag">Headwear</span>
+            <h3>Palpali Handloom Dhaka Topi</h3>
+            <p>Finely woven cotton Dhaka cap with traditional geometric motif and breathable cotton lining.</p>
+            <div class="card-foot">
+              <span class="price">NPR 1,250</span>
+              <a class="btn" href="/checkout.html">Order now</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-thumb">
+            <img src="/img/pashmina.webp" alt="Mustang pashmina shawl in plum" loading="lazy" width="480" height="320">
+          </div>
+          <div class="card-body">
+            <span class="tag">Winter Wrap</span>
+            <h3>Mustang Pashmina Shawl</h3>
+            <p>Lightweight hand-spun cashmere blend shawl dyed in natural plum and finished with twisted fringe.</p>
+            <div class="card-foot">
+              <span class="price">NPR 6,800</span>
+              <a class="btn" href="/checkout.html">Order now</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-thumb">
+            <img src="/img/jacket.webp" alt="Highland hemp field jacket" loading="lazy" width="480" height="320">
+          </div>
+          <div class="card-body">
+            <span class="tag">Outerwear</span>
+            <h3>Highland Hemp Field Jacket</h3>
+            <p>Durable washed Himalayan hemp canvas jacket lined with soft brushed flannel for cool evenings.</p>
+            <div class="card-foot">
+              <span class="price">NPR 5,400</span>
+              <a class="btn" href="/checkout.html">Order now</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-thumb">
+            <img src="/img/kurta.webp" alt="Allo nettle summer kurta" loading="lazy" width="480" height="320">
+          </div>
+          <div class="card-body">
+            <span class="tag">Everyday</span>
+            <h3>Allo Nettle Summer Kurta</h3>
+            <p>Breathable wild-harvested nettle and cotton kurta with wooden buttons and relaxed mandarin collar.</p>
+            <div class="card-foot">
+              <span class="price">NPR 3,650</span>
+              <a class="btn" href="/checkout.html">Order now</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-thumb">
+            <img src="/img/daura.webp" alt="Raw cotton Daura Suruwal set" loading="lazy" width="480" height="320">
+          </div>
+          <div class="card-body">
+            <span class="tag">Festive</span>
+            <h3>Raw Cotton Daura Suruwal Set</h3>
+            <p>Tailored unbleached Nepali cotton Daura with hand-tied knots and matching tapered Suruwal trousers.</p>
+            <div class="card-foot">
+              <span class="price">NPR 4,900</span>
+              <a class="btn" href="/checkout.html">Order now</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-thumb">
+            <img src="/img/cardigan.webp" alt="Hand-knitted wool cardigan" loading="lazy" width="480" height="320">
+          </div>
+          <div class="card-body">
+            <span class="tag">Knitwear</span>
+            <h3>Hand-Knitted Wool Cardigan</h3>
+            <p>Chunky cable-knit cardigan crafted by women cooperatives in Lalitpur using warm sheep wool yarn.</p>
+            <div class="card-foot">
+              <span class="price">NPR 4,200</span>
+              <a class="btn" href="/checkout.html">Order now</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="craft-strip">
+    <div class="wrap craft-grid">
+      <div class="craft-item">
+        <h3>Small-batch weaving</h3>
+        <p>Every garment is cut in limited runs from fabrics woven in Palpa, Tehrathum and Kathmandu Valley.</p>
+      </div>
+      <div class="craft-item">
+        <h3>Nationwide courier delivery</h3>
+        <p>Next-day doorstep delivery inside Ring Road and 2 to 4 business days across Nepal.</p>
+      </div>
+      <div class="craft-item">
+        <h3>7-day size exchange</h3>
+        <p>Need a different fit? Exchange unworn garments easily at our Chaksibari showroom or via courier.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="newsletter-box">
+        <div>
+          <h2>Get seasonal lookbooks in your inbox</h2>
+          <p>Sign up for restock alerts on Palpali Dhaka weaves, winter pashmina drops and festival collections.</p>
+        </div>
+        <form class="newsletter-form" method="post" action="/subscribe">
+          <label for="newsletter-email">Email address</label>
+          <div class="newsletter-row">
+            <input type="email" id="newsletter-email" name="email" placeholder="you@example.com" required>
+            <button type="submit" class="btn">Subscribe</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <h4>Thamel Threads Apparel Pvt. Ltd.</h4>
+        <p>Chaksibari Marg, Ward 26, Thamel</p>
+        <p>Kathmandu 44600, Nepal</p>
+        <p>PAN: 604819273</p>
+      </div>
+      <div>
+        <h4>Customer Care</h4>
+        <p>Phone: +977-1-4701982</p>
+        <p>Hours: Sun–Fri, 10:00 AM – 7:00 PM</p>
+        <p>Email: care@thamel-threads.test</p>
+      </div>
+      <div>
+        <h4>Store Links</h4>
+        <ul class="footer-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/signup.html">Create account</a></li>
+          <li><a href="/checkout.html">Checkout</a></li>
+          <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <div id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie choices">
+    <div class="cookie-inner">
+      <p>We use cookies to give you the best shopping experience.</p>
+      <div class="cookie-actions">
+        <button type="button" id="cookie-accept" class="cookie-btn-accept">Accept all</button>
+        <button type="button" id="cookie-reject" class="cookie-btn-reject">Reject all</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var banner = document.getElementById('cookie-banner');
+      function hasCookie(pair) {
+        return document.cookie.split(';').some(function (item) {
+          return item.trim() === pair;
+        });
+      }
+      if (hasCookie('accepted_analytics=1') || hasCookie('rejected=1')) {
+        if (banner) banner.style.display = 'none';
+      }
+      var acceptBtn = document.getElementById('cookie-accept');
+      var rejectBtn = document.getElementById('cookie-reject');
+      if (acceptBtn) {
+        acceptBtn.addEventListener('click', function () {
+          document.cookie = 'accepted_analytics=1; path=/';
+          if (banner) banner.style.display = 'none';
+        });
+      }
+      if (rejectBtn) {
+        rejectBtn.addEventListener('click', function () {
+          document.cookie = 'rejected=1; path=/';
+          if (banner) banner.style.display = 'none';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

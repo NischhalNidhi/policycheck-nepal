@@ -61,6 +61,7 @@
   </div>
 </section>
 
+{% if demo or (demo_sites and demo_sites[0].public) %}
 <section class="panel demo-panel" aria-labelledby="demo-heading">
   <div class="demo-header">
     <h2 id="demo-heading">Demo test sites</h2>
@@ -89,6 +90,7 @@
   </ul>
   {% endif %}
 </section>
+{% endif %}
 
 <section class="panel scope-panel" aria-labelledby="scope-heading">
   <h2 id="scope-heading">What it does not do</h2>

@@ -5,7 +5,7 @@ and shows where the two disagree, with proof attached. The Privacy Act, 2075 (20
 reference for a human reviewer. The tool never decides whether a law was broken.
 
 This is the working prototype (MVP) from the build plan. It covers rules R1, R2, R3 and R5 and runs fully
-on one laptop with no internet, using five small planted test sites and five realistic ones.
+on one laptop with no internet, using twelve planted test sites (seven small, five realistic). A hosted copy can also check real public sites (see `deploy/`).
 
 ## Start it
 
@@ -20,7 +20,7 @@ It starts three programs and opens http://127.0.0.1:8000:
 | Program | Port | Job |
 |---|---|---|
 | Guard proxy (`guard_proxy/proxy.py`) | 8899 | The browser's only way out. Looks each name up once, refuses private and local addresses, connects to the address it checked. |
-| Planted sites (`tests/planted_sites/server.py`) | 8100 | Five fake shops with known faults, plus stand-ins for trackers, so nothing real is contacted. |
+| Planted sites (`tests/planted_sites/server.py`) | 8100 | Twelve made-up sites with known faults, plus stand-ins for trackers, so nothing real is contacted. |
 | Web app (`app/main.py`) | 8000 | Form, live status, report, evidence check. Starts a fresh scanner program for every scan. |
 
 Stop with Ctrl+C.
@@ -47,7 +47,7 @@ copy .env.example .env
 ## Tests
 
 ```
-.venv\Scripts\python -m pytest tests\unit          (42 checks, about 5 seconds)
+.venv\Scripts\python -m pytest tests\unit          (44 checks, a few seconds)
 .venv\Scripts\python -m pytest tests\end_to_end    (14 checks, about 4 minutes; scans every planted site)
 ```
 
